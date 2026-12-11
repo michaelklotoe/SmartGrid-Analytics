@@ -1,0 +1,63 @@
+# =============================================================================
+# SmartGrid Analytics - environnement local complet (Docker Compose)
+#
+#   docker compose --profile bi up -d          # PostgreSQL + Metabase (poste léger)
+#   docker compose --profile complet up -d     # + Cassandra + Redis (≥ 6 Go de RAM)
+#
+# Ports : PostgreSQL 5432 · Metabase http://localhost:3000 · Cassandra 9042 · Redis 6379
+# =============================================================================
+services:
+  postgres:
+    image: postgres:16
+    profiles: ["bi", "complet"]
+    container_name: smartgrid-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: smartgrid
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./livrables:/livrables:ro          # contient smartgrid_dw.dump exporté depuis Colab
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      retries: 20
+
+  metabase:
+    image: metabase/metabase:latest
+    profiles: ["bi", "complet"]
+    container_name: smartgrid-metabase
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      MB_DB_TYPE: postgres              # base applicative de Metabase (questions, tableaux de bord)
+      MB_DB_DBNAME: metabase_app
+      MB_DB_PORT: 5432
+      MB_DB_USER: postgres
+      MB_DB_PASS: postgres
+      MB_DB_HOST: postgres
+      JAVA_TOOL_OPTIONS: "-Xmx1g"        # mémoire limitée pour les postes modestes
+    ports: ["3000:3000"]
+
+  cassandra:
+    image: cassandra:4.1
+    profiles: ["complet"]
+    container_name: smartgrid-cassandra
+    environment:
+      MAX_HEAP_SIZE: 1G
+      HEAP_NEWSIZE: 256M
+      CASSANDRA_CLUSTER_NAME: smartgrid
+    ports: ["9042:9042"]
+    volumes: [cassandradata:/var/lib/cassandra]
+
+  redis:
+    image: redis:7-alpine
+    profiles: ["complet"]
+    container_name: smartgrid-redis
+    ports: ["6379:6379"]
+
+volumes:
+  pgdata:
+  cassandradata:

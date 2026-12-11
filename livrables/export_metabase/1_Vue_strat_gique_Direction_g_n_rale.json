@@ -1,0 +1,1732 @@
+{
+  "description": null,
+  "archived": false,
+  "view_count": 1,
+  "collection_position": null,
+  "dashcards": [
+    {
+      "size_x": 6,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": "Compteurs dont la consommation hebdomadaire reste inférieure à 30 % de leur référence. Vert < 2 %, orange 2-5 %, rouge > 5 %.",
+        "archived": false,
+        "view_count": 1,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "taux_pct",
+            "lib/original-name": "taux_pct",
+            "name": "taux_pct",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "taux_pct",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "taux_pct",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "taux_pct",
+            "display_name": "taux_pct",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 1,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": null,
+                  "min": 2.6,
+                  "q1": 2.6,
+                  "q3": 2.6,
+                  "excess-kurtosis": null,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 1.0,
+                  "top-3-fraction": 1.0,
+                  "max": 2.6,
+                  "sd": 0.0,
+                  "avg": 2.6
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 24,
+        "database_id": 2,
+        "metabot_chart_id": null,
+        "enable_embedding": false,
+        "collection_id": 5,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "2,6 % des compteurs présentent une chute anormale en cours",
+        "public_uuid_prefix": null,
+        "document_id": null,
+        "last_used_at": "2026-12-11T14:45:55.728649Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": null,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-11T14:44:11.3051Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "display-name": "Région",
+                  "id": "region",
+                  "name": "region",
+                  "type": "text"
+                },
+                {
+                  "display-name": "Segment",
+                  "id": "segment",
+                  "name": "segment",
+                  "type": "text"
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT round(100.0 * count(*) FILTER (WHERE anomalie_en_cours)\n/ (SELECT sum(nb_compteurs) FROM dm_commercial.mv_conso_mensuelle\nWHERE annee_mois = (SELECT max(annee_mois) FROM dm_commercial.mv_conso_mensuelle)\n[[AND region = {{region}}]] [[AND segment = {{segment}}]]), 2) AS taux_pct\nFROM dm_technique.mv_compteurs_suspects WHERE 1 = 1 [[AND region = {{region}}]] [[AND segment = {{segment}}]]"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "dimension_mappings": null,
+        "id": 43,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "metabot_conversation_id": null,
+        "display": "gauge",
+        "archived_directly": false,
+        "entity_id": "jSWsr3-2GdIj9HUlPu61z",
+        "collection_preview": true,
+        "visualization_settings": {
+          "gauge.segments": [
+            {
+              "min": 0,
+              "max": 2,
+              "color": "#84BB4C",
+              "label": "< 2 %"
+            },
+            {
+              "min": 2,
+              "max": 5,
+              "color": "#F9CF48",
+              "label": "2-5 %"
+            },
+            {
+              "min": 5,
+              "max": 10,
+              "color": "#ED6E6E",
+              "label": "> 5 %"
+            }
+          ],
+          "card.title": "2,6 % des compteurs présentent une chute anormale en cours"
+        },
+        "metabase_version": "v0.65.9.3 (c0f26f0)",
+        "parameters": [],
+        "dashboard_id": null,
+        "created_at": "2026-12-11T14:44:11.3051Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-11T14:44:13.108887Z",
+      "col": 18,
+      "id": 41,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_region",
+          "card_id": 43,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "region"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_segment",
+          "card_id": 43,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "segment"
+            ]
+          ]
+        }
+      ],
+      "card_id": 43,
+      "entity_id": "cmW6jNXMdLGfUPYVKvuDJ",
+      "visualization_settings": {},
+      "size_y": 5,
+      "dashboard_id": 2,
+      "created_at": "2026-12-11T14:44:13.108887Z",
+      "row": 3
+    },
+    {
+      "size_x": 10,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": "Consommation 2025 par quartier (taille de la bulle = MWh au survol).",
+        "archived": false,
+        "view_count": 1,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "quartier",
+            "lib/original-name": "quartier",
+            "name": "quartier",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "quartier",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "quartier",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "quartier",
+            "display_name": "quartier",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 29,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "percent-blank": 0.0,
+                  "average-length": 7.379310344827586,
+                  "mode-fraction": 0.034482758620689655,
+                  "top-3-fraction": 0.10344827586206896
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "commune",
+            "lib/original-name": "commune",
+            "name": "commune",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "commune",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "commune",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "commune",
+            "display_name": "commune",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "percent-blank": 0.0,
+                  "average-length": 9.068965517241379,
+                  "mode-fraction": 0.3448275862068966,
+                  "top-3-fraction": 0.7931034482758621
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "region",
+            "lib/original-name": "region",
+            "name": "region",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "region",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "region",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "region",
+            "display_name": "region",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "percent-blank": 0.0,
+                  "average-length": 7.448275862068965,
+                  "mode-fraction": 0.3448275862068966,
+                  "top-3-fraction": 0.7931034482758621
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": "type/Latitude",
+            "lib/deduplicated-name": "latitude",
+            "lib/original-name": "latitude",
+            "name": "latitude",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "latitude",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "latitude",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "latitude",
+            "display_name": "latitude",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 29,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": 1.517964459297451,
+                  "min": 6.3215,
+                  "q1": 6.3663,
+                  "q3": 6.5125,
+                  "excess-kurtosis": 0.33991667966492667,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 0.034482758620689655,
+                  "top-3-fraction": 0.10344827586206896,
+                  "max": 9.3807,
+                  "sd": 1.209949286564984,
+                  "avg": 7.028996551724137
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": "type/Longitude",
+            "lib/deduplicated-name": "longitude",
+            "lib/original-name": "longitude",
+            "name": "longitude",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "longitude",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "longitude",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "longitude",
+            "display_name": "longitude",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 28,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": 0.30892065569092175,
+                  "min": 2.3379,
+                  "q1": 2.3712,
+                  "q3": 2.6106,
+                  "excess-kurtosis": -1.843806224541961,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 0.06896551724137931,
+                  "top-3-fraction": 0.13793103448275862,
+                  "max": 2.6418,
+                  "sd": 0.1195884916699825,
+                  "avg": 2.4787655172413796
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "conso_mwh_2025",
+            "lib/original-name": "conso_mwh_2025",
+            "name": "conso_mwh_2025",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "conso_mwh_2025",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "conso_mwh_2025",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "conso_mwh_2025",
+            "display_name": "conso_mwh_2025",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 29,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": 1.404438969565629,
+                  "min": 30.0,
+                  "q1": 73.7,
+                  "q3": 186.2,
+                  "excess-kurtosis": 2.27606081847104,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 0.034482758620689655,
+                  "top-3-fraction": 0.10344827586206896,
+                  "max": 423.7,
+                  "sd": 88.9120099718895,
+                  "avg": 140.98620689655175
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 24,
+        "database_id": 2,
+        "metabot_chart_id": null,
+        "enable_embedding": false,
+        "collection_id": 5,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "Littoral concentre 44 % de la consommation 2025",
+        "public_uuid_prefix": null,
+        "document_id": null,
+        "last_used_at": "2026-12-11T14:45:55.728649Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": null,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-11T14:44:12.070429Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "display-name": "Région",
+                  "id": "region",
+                  "name": "region",
+                  "type": "text"
+                },
+                {
+                  "display-name": "Segment",
+                  "id": "segment",
+                  "name": "segment",
+                  "type": "text"
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT z.quartier, z.commune, m.region, z.latitude, z.longitude,\nround(sum(m.kwh) / 1000, 1) AS conso_mwh_2025\nFROM dm_commercial.mv_conso_mensuelle m JOIN dw.dim_zone z USING (id_zone)\nWHERE m.annee = 2025 [[AND m.region = {{region}}]] [[AND m.segment = {{segment}}]]\nGROUP BY 1, 2, 3, 4, 5"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "dimension_mappings": null,
+        "id": 45,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "metabot_conversation_id": null,
+        "display": "map",
+        "archived_directly": false,
+        "entity_id": "jNRTa-OtJx6ERWKZ6YKuu",
+        "collection_preview": true,
+        "visualization_settings": {
+          "map.type": "pin",
+          "map.latitude_column": "latitude",
+          "map.longitude_column": "longitude",
+          "map.pin_type": "markers",
+          "card.title": "Littoral concentre 44 % de la consommation 2025"
+        },
+        "metabase_version": "v0.65.9.3 (c0f26f0)",
+        "parameters": [],
+        "dashboard_id": null,
+        "created_at": "2026-12-11T14:44:12.070429Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-11T14:44:13.108887Z",
+      "col": 14,
+      "id": 43,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_region",
+          "card_id": 45,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "region"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_segment",
+          "card_id": 45,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "segment"
+            ]
+          ]
+        }
+      ],
+      "card_id": 45,
+      "entity_id": "GuBcXW_qVkK3w_HbE2fBR",
+      "visualization_settings": {},
+      "size_y": 8,
+      "dashboard_id": 2,
+      "created_at": "2026-12-11T14:44:13.108887Z",
+      "row": 8
+    },
+    {
+      "size_x": 6,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": "Objectif = CA 2024 + 8 %. Vert ≥ 100 %, orange 95-100 %, rouge < 95 %.",
+        "archived": false,
+        "view_count": 1,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "atteinte_pct",
+            "lib/original-name": "atteinte_pct",
+            "name": "atteinte_pct",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "atteinte_pct",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "atteinte_pct",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "atteinte_pct",
+            "display_name": "atteinte_pct",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 1,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": null,
+                  "min": 104.0,
+                  "q1": 104.0,
+                  "q3": 104.0,
+                  "excess-kurtosis": null,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 1.0,
+                  "top-3-fraction": 1.0,
+                  "max": 104.0,
+                  "sd": 0.0,
+                  "avg": 104.0
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 24,
+        "database_id": 2,
+        "metabot_chart_id": null,
+        "enable_embedding": false,
+        "collection_id": 5,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "CA estimé 2025 : 489 M FCFA, 104 % de l'objectif",
+        "public_uuid_prefix": null,
+        "document_id": null,
+        "last_used_at": "2026-12-11T14:45:55.728649Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": null,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-11T14:44:10.538764Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "display-name": "Région",
+                  "id": "region",
+                  "name": "region",
+                  "type": "text"
+                },
+                {
+                  "display-name": "Segment",
+                  "id": "segment",
+                  "name": "segment",
+                  "type": "text"
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT round(100 * sum(ca_estime_fcfa) FILTER (WHERE annee = 2025)\n/ (1.08 * sum(ca_estime_fcfa) FILTER (WHERE annee = 2024)), 1) AS atteinte_pct\nFROM dm_commercial.mv_conso_mensuelle WHERE 1 = 1 [[AND region = {{region}}]] [[AND segment = {{segment}}]]"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "dimension_mappings": null,
+        "id": 41,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "metabot_conversation_id": null,
+        "display": "gauge",
+        "archived_directly": false,
+        "entity_id": "EMrfEL8kzMA1BQxWdKA1o",
+        "collection_preview": true,
+        "visualization_settings": {
+          "gauge.segments": [
+            {
+              "min": 80,
+              "max": 95,
+              "color": "#ED6E6E",
+              "label": "< 95 %"
+            },
+            {
+              "min": 95,
+              "max": 100,
+              "color": "#F9CF48",
+              "label": "95-100 %"
+            },
+            {
+              "min": 100,
+              "max": 115,
+              "color": "#84BB4C",
+              "label": "Atteint"
+            }
+          ],
+          "card.title": "CA estimé 2025 : 489 M FCFA, 104 % de l'objectif"
+        },
+        "metabase_version": "v0.65.9.3 (c0f26f0)",
+        "parameters": [],
+        "dashboard_id": null,
+        "created_at": "2026-12-11T14:44:10.538764Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-11T14:44:13.108887Z",
+      "col": 6,
+      "id": 39,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_region",
+          "card_id": 41,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "region"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_segment",
+          "card_id": 41,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "segment"
+            ]
+          ]
+        }
+      ],
+      "card_id": 41,
+      "entity_id": "fROsgjQTj7IH8LWppj_BV",
+      "visualization_settings": {},
+      "size_y": 5,
+      "dashboard_id": 2,
+      "created_at": "2026-12-11T14:44:13.108887Z",
+      "row": 3
+    },
+    {
+      "size_x": 14,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": "Consommation mensuelle (MWh), année N (2025) comparée à N-1 (2024).",
+        "archived": false,
+        "view_count": 1,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "mois",
+            "lib/original-name": "mois",
+            "name": "mois",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "mois",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "mois",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "mois",
+            "display_name": "mois",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 12,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "percent-blank": 0.0,
+                  "average-length": 6.25,
+                  "mode-fraction": 0.08333333333333333,
+                  "top-3-fraction": 0.25
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "annee",
+            "lib/original-name": "annee",
+            "name": "annee",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "annee",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "annee",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "annee",
+            "display_name": "annee",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 2,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "percent-blank": 0.0,
+                  "average-length": 4.0,
+                  "mode-fraction": 0.5,
+                  "top-3-fraction": 1.0
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "conso_mwh",
+            "lib/original-name": "conso_mwh",
+            "name": "conso_mwh",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "conso_mwh",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "conso_mwh",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "conso_mwh",
+            "display_name": "conso_mwh",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 24,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": 0.46214537641660275,
+                  "min": 301.2,
+                  "q1": 311.0,
+                  "q3": 341.8,
+                  "excess-kurtosis": -0.9283563620433792,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 0.041666666666666664,
+                  "top-3-fraction": 0.125,
+                  "max": 360.3,
+                  "sd": 18.122607788160032,
+                  "avg": 326.82499999999993
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 24,
+        "database_id": 2,
+        "metabot_chart_id": null,
+        "enable_embedding": false,
+        "collection_id": 5,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "La consommation 2025 dépasse 2024 tous les mois ; pic en mars",
+        "public_uuid_prefix": null,
+        "document_id": null,
+        "last_used_at": "2026-12-11T14:45:55.728649Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": null,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-11T14:44:11.640991Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "display-name": "Région",
+                  "id": "region",
+                  "name": "region",
+                  "type": "text"
+                },
+                {
+                  "display-name": "Segment",
+                  "id": "segment",
+                  "name": "segment",
+                  "type": "text"
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT lpad(mois::text, 2, '0') || ' ' ||\n(ARRAY['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Août','Sep','Oct','Nov','Déc'])[mois] AS mois,\nannee::text AS annee, round(sum(kwh) / 1000, 1) AS conso_mwh\nFROM dm_commercial.mv_conso_mensuelle WHERE 1 = 1 [[AND region = {{region}}]] [[AND segment = {{segment}}]]\nGROUP BY 1, 2 ORDER BY 1, 2"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "dimension_mappings": null,
+        "id": 44,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "metabot_conversation_id": null,
+        "display": "line",
+        "archived_directly": false,
+        "entity_id": "iZgac-hxYNmLS0wLKkY5G",
+        "collection_preview": true,
+        "visualization_settings": {
+          "graph.dimensions": [
+            "mois",
+            "annee"
+          ],
+          "graph.x_axis.title_text": "Mois",
+          "graph.y_axis.title_text": "MWh",
+          "series_settings": {
+            "2024": {
+              "color": "#A7B5C3"
+            },
+            "2025": {
+              "color": "#509EE3"
+            }
+          },
+          "card.title": "La consommation 2025 dépasse 2024 tous les mois ; pic en mars",
+          "graph.metrics": [
+            "conso_mwh"
+          ]
+        },
+        "metabase_version": "v0.65.9.3 (c0f26f0)",
+        "parameters": [],
+        "dashboard_id": null,
+        "created_at": "2026-12-11T14:44:11.640991Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-11T14:44:13.108887Z",
+      "col": 0,
+      "id": 42,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_region",
+          "card_id": 44,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "region"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_segment",
+          "card_id": 44,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "segment"
+            ]
+          ]
+        }
+      ],
+      "card_id": 44,
+      "entity_id": "-SyoLAFe9W2ZK6cTBfeU8",
+      "visualization_settings": {},
+      "size_y": 8,
+      "dashboard_id": 2,
+      "created_at": "2026-12-11T14:44:13.108887Z",
+      "row": 8
+    },
+    {
+      "size_x": 24,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": "Chiffre d'affaires estimé (millions FCFA) = Σ kWh × prix HP/HC du tarif en vigueur à la date de la mesure (SCD type 2).",
+        "archived": false,
+        "view_count": 1,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "region",
+            "lib/original-name": "region",
+            "name": "region",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "region",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "region",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "region",
+            "display_name": "region",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "percent-blank": 0.0,
+                  "average-length": 7.25,
+                  "mode-fraction": 0.25,
+                  "top-3-fraction": 0.75
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "annee",
+            "lib/original-name": "annee",
+            "name": "annee",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "annee",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "annee",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "annee",
+            "display_name": "annee",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 2,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "percent-blank": 0.0,
+                  "average-length": 4.0,
+                  "mode-fraction": 0.5,
+                  "top-3-fraction": 1.0
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "ca_mfcfa",
+            "lib/original-name": "ca_mfcfa",
+            "name": "ca_mfcfa",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "ca_mfcfa",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "ca_mfcfa",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "ca_mfcfa",
+            "display_name": "ca_mfcfa",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 8,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": 0.6228758121638395,
+                  "min": 57.0,
+                  "q1": 57.3,
+                  "q3": 146.6,
+                  "excess-kurtosis": -1.436407941690026,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 0.125,
+                  "top-3-fraction": 0.375,
+                  "max": 217.1,
+                  "sd": 66.04912538622834,
+                  "avg": 115.6125
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 24,
+        "database_id": 2,
+        "metabot_chart_id": null,
+        "enable_embedding": false,
+        "collection_id": 5,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "Le chiffre d'affaires estimé progresse de 12 % ; Atlantique tire la croissance",
+        "public_uuid_prefix": null,
+        "document_id": null,
+        "last_used_at": "2026-12-11T14:45:55.728649Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": null,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-11T14:44:12.477705Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "display-name": "Région",
+                  "id": "region",
+                  "name": "region",
+                  "type": "text"
+                },
+                {
+                  "display-name": "Segment",
+                  "id": "segment",
+                  "name": "segment",
+                  "type": "text"
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT region, annee::text AS annee, round(sum(ca_estime_fcfa) / 1e6, 1) AS ca_mfcfa\nFROM dm_commercial.mv_conso_mensuelle WHERE 1 = 1 [[AND region = {{region}}]] [[AND segment = {{segment}}]]\nGROUP BY 1, 2 ORDER BY 1, 2"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "dimension_mappings": null,
+        "id": 46,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "metabot_conversation_id": null,
+        "display": "bar",
+        "archived_directly": false,
+        "entity_id": "WY2S3GUpvN0R7ZYgWRxbA",
+        "collection_preview": true,
+        "visualization_settings": {
+          "graph.dimensions": [
+            "region",
+            "annee"
+          ],
+          "graph.show_values": true,
+          "graph.y_axis.title_text": "M FCFA",
+          "series_settings": {
+            "2024": {
+              "color": "#A7B5C3"
+            },
+            "2025": {
+              "color": "#509EE3"
+            }
+          },
+          "card.title": "Le chiffre d'affaires estimé progresse de 12 % ; Atlantique tire la croissance",
+          "graph.metrics": [
+            "ca_mfcfa"
+          ]
+        },
+        "metabase_version": "v0.65.9.3 (c0f26f0)",
+        "parameters": [],
+        "dashboard_id": null,
+        "created_at": "2026-12-11T14:44:12.477705Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-11T14:44:13.108887Z",
+      "col": 0,
+      "id": 44,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_region",
+          "card_id": 46,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "region"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_segment",
+          "card_id": 46,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "segment"
+            ]
+          ]
+        }
+      ],
+      "card_id": 46,
+      "entity_id": "XFopUNSzCRAqZxW5gTA3W",
+      "visualization_settings": {},
+      "size_y": 7,
+      "dashboard_id": 2,
+      "created_at": "2026-12-11T14:44:13.108887Z",
+      "row": 16
+    },
+    {
+      "size_x": 6,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": "KPI Variation N/N-1. Vert entre +3 % et +10 % (croissance soutenable par le réseau), orange au-delà, rouge si baisse.",
+        "archived": false,
+        "view_count": 1,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "variation_pct",
+            "lib/original-name": "variation_pct",
+            "name": "variation_pct",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "variation_pct",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "variation_pct",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "variation_pct",
+            "display_name": "variation_pct",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 1,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": null,
+                  "min": 8.9,
+                  "q1": 8.9,
+                  "q3": 8.9,
+                  "excess-kurtosis": null,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 1.0,
+                  "top-3-fraction": 1.0,
+                  "max": 8.9,
+                  "sd": 0.0,
+                  "avg": 8.9
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 24,
+        "database_id": 2,
+        "metabot_chart_id": null,
+        "enable_embedding": false,
+        "collection_id": 5,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "Consommation 2025 : +8,9 % par rapport à 2024",
+        "public_uuid_prefix": null,
+        "document_id": null,
+        "last_used_at": "2026-12-11T14:45:55.728649Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": null,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-11T14:44:10.029963Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "display-name": "Région",
+                  "id": "region",
+                  "name": "region",
+                  "type": "text"
+                },
+                {
+                  "display-name": "Segment",
+                  "id": "segment",
+                  "name": "segment",
+                  "type": "text"
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT round(100 * (sum(kwh) FILTER (WHERE annee = 2025)\n/ nullif(sum(kwh) FILTER (WHERE annee = 2024), 0) - 1), 1) AS variation_pct\nFROM dm_commercial.mv_conso_mensuelle WHERE 1 = 1 [[AND region = {{region}}]] [[AND segment = {{segment}}]]"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "dimension_mappings": null,
+        "id": 40,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "metabot_conversation_id": null,
+        "display": "gauge",
+        "archived_directly": false,
+        "entity_id": "2Lxe0ybdS0LSd8Gsa7LXR",
+        "collection_preview": true,
+        "visualization_settings": {
+          "gauge.segments": [
+            {
+              "min": -10,
+              "max": 0,
+              "color": "#ED6E6E",
+              "label": "Baisse"
+            },
+            {
+              "min": 0,
+              "max": 3,
+              "color": "#F9CF48",
+              "label": "Faible"
+            },
+            {
+              "min": 3,
+              "max": 10,
+              "color": "#84BB4C",
+              "label": "Objectif"
+            },
+            {
+              "min": 10,
+              "max": 15,
+              "color": "#F9CF48",
+              "label": "Forte"
+            },
+            {
+              "min": 15,
+              "max": 25,
+              "color": "#ED6E6E",
+              "label": "Saturation"
+            }
+          ],
+          "card.title": "Consommation 2025 : +8,9 % par rapport à 2024"
+        },
+        "metabase_version": "v0.65.9.3 (c0f26f0)",
+        "parameters": [],
+        "dashboard_id": null,
+        "created_at": "2026-12-11T14:44:10.029963Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-11T14:44:13.108887Z",
+      "col": 0,
+      "id": 38,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_region",
+          "card_id": 40,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "region"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_segment",
+          "card_id": 40,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "segment"
+            ]
+          ]
+        }
+      ],
+      "card_id": 40,
+      "entity_id": "y56pOfX-C40AG5n-cMAW7",
+      "visualization_settings": {},
+      "size_y": 5,
+      "dashboard_id": 2,
+      "created_at": "2026-12-11T14:44:13.108887Z",
+      "row": 3
+    },
+    {
+      "size_x": 6,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": "SAIDI (min/client) = Σ(durée × clients coupés) / nb clients. Objectif ≤ 720 min (12 h) ; orange 720-1 200 min ; rouge > 1 200 min. Indicateur réseau : il se filtre par région, pas par segment (une coupure touche tous les clients d'une zone).",
+        "archived": false,
+        "view_count": 1,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "saidi_min",
+            "lib/original-name": "saidi_min",
+            "name": "saidi_min",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "saidi_min",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "saidi_min",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "saidi_min",
+            "display_name": "saidi_min",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 1,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": null,
+                  "min": 1298.0,
+                  "q1": 1298.0,
+                  "q3": 1298.0,
+                  "excess-kurtosis": null,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 1.0,
+                  "top-3-fraction": 1.0,
+                  "max": 1298.0,
+                  "sd": 0.0,
+                  "avg": 1298.0
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 24,
+        "database_id": 2,
+        "metabot_chart_id": null,
+        "enable_embedding": false,
+        "collection_id": 5,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "Chaque client a été privé d'électricité 1 298 min (21,6 h) en 2025 (SAIDI)",
+        "public_uuid_prefix": null,
+        "document_id": null,
+        "last_used_at": "2026-12-11T14:45:55.728649Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": null,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-11T14:44:10.920518Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "display-name": "Région",
+                  "id": "region",
+                  "name": "region",
+                  "type": "text"
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT round(sum(minutes_clients_coupes)\n/ (SELECT sum(nb_clients) FROM (SELECT DISTINCT id_zone, nb_clients, region\nFROM dm_technique.mv_qualite_service_zone WHERE 1 = 1 [[AND region = {{region}}]]) z), 0) AS saidi_min\nFROM dm_technique.mv_qualite_service_zone WHERE annee = 2025 [[AND region = {{region}}]]"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "dimension_mappings": null,
+        "id": 42,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "metabot_conversation_id": null,
+        "display": "gauge",
+        "archived_directly": false,
+        "entity_id": "MZ_ea7ozEEQRgOhbeLx4e",
+        "collection_preview": true,
+        "visualization_settings": {
+          "gauge.segments": [
+            {
+              "min": 0,
+              "max": 720,
+              "color": "#84BB4C",
+              "label": "≤ 720 min"
+            },
+            {
+              "min": 720,
+              "max": 1200,
+              "color": "#F9CF48",
+              "label": "720-1 200 min"
+            },
+            {
+              "min": 1200,
+              "max": 2400,
+              "color": "#ED6E6E",
+              "label": "> 1 200 min"
+            }
+          ],
+          "card.title": "Chaque client a été privé d'électricité 1 298 min (21,6 h) en 2025 (SAIDI)"
+        },
+        "metabase_version": "v0.65.9.3 (c0f26f0)",
+        "parameters": [],
+        "dashboard_id": null,
+        "created_at": "2026-12-11T14:44:10.920518Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-11T14:44:13.108887Z",
+      "col": 12,
+      "id": 40,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_region",
+          "card_id": 42,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "region"
+            ]
+          ]
+        }
+      ],
+      "card_id": 42,
+      "entity_id": "6D4mzYA9d67HKteEO5iQD",
+      "visualization_settings": {},
+      "size_y": 5,
+      "dashboard_id": 2,
+      "created_at": "2026-12-11T14:44:13.108887Z",
+      "row": 3
+    },
+    {
+      "size_x": 24,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "query_average_duration": null,
+        "download_perms": "none"
+      },
+      "updated_at": "2026-12-11T14:44:13.108887Z",
+      "col": 0,
+      "id": 37,
+      "parameter_mappings": [],
+      "card_id": null,
+      "entity_id": "MhsqgUJdabeoavXRfz2Q1",
+      "visualization_settings": {
+        "text": "**Direction générale** · décisions : investissements réseau, politique tarifaire, objectifs annuels. Jauges : vert = objectif atteint, orange = vigilance, rouge = action requise.",
+        "virtual_card": {
+          "name": null,
+          "display": "text",
+          "visualization_settings": {},
+          "dataset_query": {},
+          "archived": false
+        }
+      },
+      "size_y": 3,
+      "dashboard_id": 2,
+      "created_at": "2026-12-11T14:44:13.108887Z",
+      "row": 0
+    }
+  ],
+  "embedding_type": null,
+  "creator": {
+    "email": "admin@smartgrid.bj",
+    "first_name": "Cellule",
+    "is_data_analyst": false,
+    "last_login": "2026-12-11T14:46:43.250412Z",
+    "is_qbnewb": true,
+    "is_superuser": true,
+    "id": 1,
+    "last_name": "Data",
+    "tenant_id": null,
+    "date_joined": "2026-12-11T14:44:02.597186Z",
+    "common_name": "Cellule Data"
+  },
+  "initially_published_at": null,
+  "can_write": true,
+  "can_set_cache_policy": true,
+  "tabs": [],
+  "enable_embedding": false,
+  "collection_id": 5,
+  "show_in_getting_started": false,
+  "name": "1 · Vue stratégique - Direction générale",
+  "is_remote_synced": false,
+  "width": "fixed",
+  "public_uuid_prefix": null,
+  "caveats": null,
+  "collection_authority_level": null,
+  "creator_id": 1,
+  "can_restore": false,
+  "moderation_reviews": [],
+  "updated_at": "2026-12-11T14:44:09.156916Z",
+  "made_public_by_id": null,
+  "embedding_params": null,
+  "cache_ttl": null,
+  "last_used_param_values": {},
+  "id": 2,
+  "last_viewed_at": "2026-12-11T14:45:55.585116Z",
+  "position": null,
+  "archived_directly": false,
+  "entity_id": "u00fdNzL3sRT-dBLhAZ9C",
+  "param_fields": {},
+  "last-edit-info": {
+    "id": 1,
+    "email": "admin@smartgrid.bj",
+    "first_name": "Cellule",
+    "last_name": "Data",
+    "timestamp": "2026-12-11T14:44:13.83957Z"
+  },
+  "collection": {
+    "authority_level": null,
+    "description": "Projet M2 Data Science - IMSP",
+    "archived": false,
+    "slug": "smartgrid_analytics",
+    "archive_operation_id": null,
+    "name": "SmartGrid Analytics",
+    "is_remote_synced": false,
+    "personal_owner_id": null,
+    "type": null,
+    "is_sample": false,
+    "effective_location": "/",
+    "id": 5,
+    "archived_directly": null,
+    "entity_id": "EY4PvyoixqUKozY3FmOJk",
+    "location": "/",
+    "namespace": null,
+    "is_personal": false,
+    "created_at": "2026-12-11T14:44:09.043883Z"
+  },
+  "parameters": [
+    {
+      "id": "p_region",
+      "name": "Région",
+      "slug": "region",
+      "type": "string/=",
+      "sectionId": "string",
+      "values_query_type": "list",
+      "values_source_type": "static-list",
+      "values_source_config": {
+        "values": [
+          "Atlantique",
+          "Borgou",
+          "Littoral",
+          "Ouémé"
+        ]
+      }
+    },
+    {
+      "id": "p_segment",
+      "name": "Segment",
+      "slug": "segment",
+      "type": "string/=",
+      "sectionId": "string",
+      "values_query_type": "list",
+      "values_source_type": "static-list",
+      "values_source_config": {
+        "values": [
+          "Ménage",
+          "Commerce",
+          "Industrie",
+          "Administration"
+        ]
+      }
+    }
+  ],
+  "auto_apply_filters": true,
+  "created_at": "2026-12-11T14:44:09.156916Z",
+  "public_uuid": null,
+  "points_of_interest": null,
+  "can_delete": false
+}

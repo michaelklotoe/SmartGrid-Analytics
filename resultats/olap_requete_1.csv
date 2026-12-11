@@ -1,0 +1,383 @@
+region,zone,mois,conso_mwh,niveau
+Atlantique,Akassato,2025-01,21.76,0
+Atlantique,Akassato,2025-02,21.17,0
+Atlantique,Akassato,2025-03,22.79,0
+Atlantique,Akassato,2025-04,22.24,0
+Atlantique,Akassato,2025-05,22.01,0
+Atlantique,Akassato,2025-06,20.64,0
+Atlantique,Akassato,2025-07,23.13,0
+Atlantique,Akassato,2025-08,21.15,0
+Atlantique,Akassato,2025-09,21.59,0
+Atlantique,Akassato,2025-10,23.18,0
+Atlantique,Akassato,2025-11,21.61,0
+Atlantique,Akassato,2025-12,23.15,0
+Atlantique,Akassato,-- sous-total zone --,264.40,1
+Atlantique,Calavi-Centre,2025-01,9.55,0
+Atlantique,Calavi-Centre,2025-02,8.92,0
+Atlantique,Calavi-Centre,2025-03,10.16,0
+Atlantique,Calavi-Centre,2025-04,9.69,0
+Atlantique,Calavi-Centre,2025-05,9.74,0
+Atlantique,Calavi-Centre,2025-06,9.03,0
+Atlantique,Calavi-Centre,2025-07,9.58,0
+Atlantique,Calavi-Centre,2025-08,9.21,0
+Atlantique,Calavi-Centre,2025-09,8.99,0
+Atlantique,Calavi-Centre,2025-10,9.70,0
+Atlantique,Calavi-Centre,2025-11,9.30,0
+Atlantique,Calavi-Centre,2025-12,9.88,0
+Atlantique,Calavi-Centre,-- sous-total zone --,113.74,1
+Atlantique,Godomey,2025-01,35.65,0
+Atlantique,Godomey,2025-02,33.28,0
+Atlantique,Godomey,2025-03,36.33,0
+Atlantique,Godomey,2025-04,35.55,0
+Atlantique,Godomey,2025-05,34.74,0
+Atlantique,Godomey,2025-06,33.41,0
+Atlantique,Godomey,2025-07,37.03,0
+Atlantique,Godomey,2025-08,34.25,0
+Atlantique,Godomey,2025-09,34.20,0
+Atlantique,Godomey,2025-10,36.30,0
+Atlantique,Godomey,2025-11,35.19,0
+Atlantique,Godomey,2025-12,37.76,0
+Atlantique,Godomey,-- sous-total zone --,423.70,1
+Atlantique,Ouèdo,2025-01,4.73,0
+Atlantique,Ouèdo,2025-02,4.44,0
+Atlantique,Ouèdo,2025-03,5.09,0
+Atlantique,Ouèdo,2025-04,4.81,0
+Atlantique,Ouèdo,2025-05,4.79,0
+Atlantique,Ouèdo,2025-06,4.55,0
+Atlantique,Ouèdo,2025-07,4.64,0
+Atlantique,Ouèdo,2025-08,4.60,0
+Atlantique,Ouèdo,2025-09,4.42,0
+Atlantique,Ouèdo,2025-10,4.73,0
+Atlantique,Ouèdo,2025-11,4.68,0
+Atlantique,Ouèdo,2025-12,4.90,0
+Atlantique,Ouèdo,-- sous-total zone --,56.38,1
+Atlantique,Tankpè,2025-01,10.79,0
+Atlantique,Tankpè,2025-02,10.35,0
+Atlantique,Tankpè,2025-03,11.51,0
+Atlantique,Tankpè,2025-04,11.25,0
+Atlantique,Tankpè,2025-05,10.77,0
+Atlantique,Tankpè,2025-06,9.98,0
+Atlantique,Tankpè,2025-07,10.84,0
+Atlantique,Tankpè,2025-08,9.98,0
+Atlantique,Tankpè,2025-09,9.88,0
+Atlantique,Tankpè,2025-10,10.92,0
+Atlantique,Tankpè,2025-11,10.34,0
+Atlantique,Tankpè,2025-12,11.15,0
+Atlantique,Tankpè,-- sous-total zone --,127.77,1
+Atlantique,Togba,2025-01,11.63,0
+Atlantique,Togba,2025-02,11.16,0
+Atlantique,Togba,2025-03,12.61,0
+Atlantique,Togba,2025-04,12.04,0
+Atlantique,Togba,2025-05,11.61,0
+Atlantique,Togba,2025-06,10.88,0
+Atlantique,Togba,2025-07,11.57,0
+Atlantique,Togba,2025-08,10.95,0
+Atlantique,Togba,2025-09,10.88,0
+Atlantique,Togba,2025-10,12.03,0
+Atlantique,Togba,2025-11,11.46,0
+Atlantique,Togba,2025-12,12.18,0
+Atlantique,Togba,-- sous-total zone --,139.02,1
+Atlantique,Zinvié,2025-01,9.70,0
+Atlantique,Zinvié,2025-02,8.92,0
+Atlantique,Zinvié,2025-03,10.30,0
+Atlantique,Zinvié,2025-04,10.01,0
+Atlantique,Zinvié,2025-05,9.78,0
+Atlantique,Zinvié,2025-06,9.17,0
+Atlantique,Zinvié,2025-07,9.44,0
+Atlantique,Zinvié,2025-08,9.27,0
+Atlantique,Zinvié,2025-09,9.04,0
+Atlantique,Zinvié,2025-10,9.58,0
+Atlantique,Zinvié,2025-11,9.10,0
+Atlantique,Zinvié,2025-12,9.62,0
+Atlantique,Zinvié,-- sous-total zone --,113.95,1
+Atlantique,-- sous-total région --,,1238.96,3
+Borgou,Albarika,2025-01,5.05,0
+Borgou,Albarika,2025-02,4.84,0
+Borgou,Albarika,2025-03,5.46,0
+Borgou,Albarika,2025-04,5.21,0
+Borgou,Albarika,2025-05,5.16,0
+Borgou,Albarika,2025-06,4.78,0
+Borgou,Albarika,2025-07,4.88,0
+Borgou,Albarika,2025-08,4.77,0
+Borgou,Albarika,2025-09,4.60,0
+Borgou,Albarika,2025-10,4.84,0
+Borgou,Albarika,2025-11,4.83,0
+Borgou,Albarika,2025-12,4.95,0
+Borgou,Albarika,-- sous-total zone --,59.36,1
+Borgou,Banikanni,2025-01,4.01,0
+Borgou,Banikanni,2025-02,3.95,0
+Borgou,Banikanni,2025-03,4.38,0
+Borgou,Banikanni,2025-04,4.27,0
+Borgou,Banikanni,2025-05,4.04,0
+Borgou,Banikanni,2025-06,3.71,0
+Borgou,Banikanni,2025-07,3.88,0
+Borgou,Banikanni,2025-08,3.75,0
+Borgou,Banikanni,2025-09,3.57,0
+Borgou,Banikanni,2025-10,3.89,0
+Borgou,Banikanni,2025-11,3.77,0
+Borgou,Banikanni,2025-12,3.96,0
+Borgou,Banikanni,-- sous-total zone --,47.18,1
+Borgou,Ladjifarani,2025-01,6.01,0
+Borgou,Ladjifarani,2025-02,5.93,0
+Borgou,Ladjifarani,2025-03,6.52,0
+Borgou,Ladjifarani,2025-04,6.42,0
+Borgou,Ladjifarani,2025-05,6.16,0
+Borgou,Ladjifarani,2025-06,5.55,0
+Borgou,Ladjifarani,2025-07,5.76,0
+Borgou,Ladjifarani,2025-08,5.50,0
+Borgou,Ladjifarani,2025-09,5.38,0
+Borgou,Ladjifarani,2025-10,5.95,0
+Borgou,Ladjifarani,2025-11,5.94,0
+Borgou,Ladjifarani,2025-12,6.26,0
+Borgou,Ladjifarani,-- sous-total zone --,71.38,1
+Borgou,Titirou,2025-01,5.35,0
+Borgou,Titirou,2025-02,5.31,0
+Borgou,Titirou,2025-03,5.85,0
+Borgou,Titirou,2025-04,5.70,0
+Borgou,Titirou,2025-05,5.33,0
+Borgou,Titirou,2025-06,4.86,0
+Borgou,Titirou,2025-07,5.12,0
+Borgou,Titirou,2025-08,4.76,0
+Borgou,Titirou,2025-09,4.75,0
+Borgou,Titirou,2025-10,5.29,0
+Borgou,Titirou,2025-11,4.95,0
+Borgou,Titirou,2025-12,5.30,0
+Borgou,Titirou,-- sous-total zone --,62.56,1
+Borgou,Tourou,2025-01,16.52,0
+Borgou,Tourou,2025-02,16.07,0
+Borgou,Tourou,2025-03,16.93,0
+Borgou,Tourou,2025-04,17.07,0
+Borgou,Tourou,2025-05,16.44,0
+Borgou,Tourou,2025-06,15.39,0
+Borgou,Tourou,2025-07,16.91,0
+Borgou,Tourou,2025-08,15.12,0
+Borgou,Tourou,2025-09,15.47,0
+Borgou,Tourou,2025-10,17.52,0
+Borgou,Tourou,2025-11,15.59,0
+Borgou,Tourou,2025-12,17.00,0
+Borgou,Tourou,-- sous-total zone --,196.03,1
+Borgou,Zongo,2025-01,6.21,0
+Borgou,Zongo,2025-02,6.21,0
+Borgou,Zongo,2025-03,6.94,0
+Borgou,Zongo,2025-04,6.73,0
+Borgou,Zongo,2025-05,6.42,0
+Borgou,Zongo,2025-06,5.75,0
+Borgou,Zongo,2025-07,6.01,0
+Borgou,Zongo,2025-08,5.75,0
+Borgou,Zongo,2025-09,5.53,0
+Borgou,Zongo,2025-10,6.03,0
+Borgou,Zongo,2025-11,5.92,0
+Borgou,Zongo,2025-12,6.25,0
+Borgou,Zongo,-- sous-total zone --,73.74,1
+Borgou,-- sous-total région --,,510.26,3
+Littoral,Agla,2025-01,15.90,0
+Littoral,Agla,2025-02,14.75,0
+Littoral,Agla,2025-03,16.11,0
+Littoral,Agla,2025-04,16.01,0
+Littoral,Agla,2025-05,15.65,0
+Littoral,Agla,2025-06,14.66,0
+Littoral,Agla,2025-07,15.38,0
+Littoral,Agla,2025-08,14.74,0
+Littoral,Agla,2025-09,15.09,0
+Littoral,Agla,2025-10,16.31,0
+Littoral,Agla,2025-11,15.21,0
+Littoral,Agla,2025-12,16.36,0
+Littoral,Agla,-- sous-total zone --,186.17,1
+Littoral,Akpakpa,2025-01,18.60,0
+Littoral,Akpakpa,2025-02,17.61,0
+Littoral,Akpakpa,2025-03,18.92,0
+Littoral,Akpakpa,2025-04,19.05,0
+Littoral,Akpakpa,2025-05,18.27,0
+Littoral,Akpakpa,2025-06,16.69,0
+Littoral,Akpakpa,2025-07,18.11,0
+Littoral,Akpakpa,2025-08,17.57,0
+Littoral,Akpakpa,2025-09,17.56,0
+Littoral,Akpakpa,2025-10,19.78,0
+Littoral,Akpakpa,2025-11,17.88,0
+Littoral,Akpakpa,2025-12,19.30,0
+Littoral,Akpakpa,-- sous-total zone --,219.35,1
+Littoral,Cadjèhoun,2025-01,20.58,0
+Littoral,Cadjèhoun,2025-02,19.39,0
+Littoral,Cadjèhoun,2025-03,21.04,0
+Littoral,Cadjèhoun,2025-04,20.88,0
+Littoral,Cadjèhoun,2025-05,20.36,0
+Littoral,Cadjèhoun,2025-06,19.14,0
+Littoral,Cadjèhoun,2025-07,20.92,0
+Littoral,Cadjèhoun,2025-08,19.37,0
+Littoral,Cadjèhoun,2025-09,19.72,0
+Littoral,Cadjèhoun,2025-10,22.02,0
+Littoral,Cadjèhoun,2025-11,19.59,0
+Littoral,Cadjèhoun,2025-12,20.81,0
+Littoral,Cadjèhoun,-- sous-total zone --,243.85,1
+Littoral,Dantokpa,2025-01,12.53,0
+Littoral,Dantokpa,2025-02,11.89,0
+Littoral,Dantokpa,2025-03,13.48,0
+Littoral,Dantokpa,2025-04,12.99,0
+Littoral,Dantokpa,2025-05,12.13,0
+Littoral,Dantokpa,2025-06,11.11,0
+Littoral,Dantokpa,2025-07,11.88,0
+Littoral,Dantokpa,2025-08,12.12,0
+Littoral,Dantokpa,2025-09,12.38,0
+Littoral,Dantokpa,2025-10,14.23,0
+Littoral,Dantokpa,2025-11,13.37,0
+Littoral,Dantokpa,2025-12,14.19,0
+Littoral,Dantokpa,-- sous-total zone --,152.29,1
+Littoral,Fidjrossè,2025-01,9.04,0
+Littoral,Fidjrossè,2025-02,8.40,0
+Littoral,Fidjrossè,2025-03,9.43,0
+Littoral,Fidjrossè,2025-04,9.13,0
+Littoral,Fidjrossè,2025-05,9.04,0
+Littoral,Fidjrossè,2025-06,8.57,0
+Littoral,Fidjrossè,2025-07,8.65,0
+Littoral,Fidjrossè,2025-08,8.78,0
+Littoral,Fidjrossè,2025-09,8.51,0
+Littoral,Fidjrossè,2025-10,9.12,0
+Littoral,Fidjrossè,2025-11,8.63,0
+Littoral,Fidjrossè,2025-12,9.22,0
+Littoral,Fidjrossè,-- sous-total zone --,106.51,1
+Littoral,Gbégamey,2025-01,9.47,0
+Littoral,Gbégamey,2025-02,8.89,0
+Littoral,Gbégamey,2025-03,10.13,0
+Littoral,Gbégamey,2025-04,10.03,0
+Littoral,Gbégamey,2025-05,9.83,0
+Littoral,Gbégamey,2025-06,9.28,0
+Littoral,Gbégamey,2025-07,9.31,0
+Littoral,Gbégamey,2025-08,9.85,0
+Littoral,Gbégamey,2025-09,9.65,0
+Littoral,Gbégamey,2025-10,10.54,0
+Littoral,Gbégamey,2025-11,9.84,0
+Littoral,Gbégamey,2025-12,10.40,0
+Littoral,Gbégamey,-- sous-total zone --,117.22,1
+Littoral,Haie Vive,2025-01,20.76,0
+Littoral,Haie Vive,2025-02,19.94,0
+Littoral,Haie Vive,2025-03,21.46,0
+Littoral,Haie Vive,2025-04,21.33,0
+Littoral,Haie Vive,2025-05,20.51,0
+Littoral,Haie Vive,2025-06,19.31,0
+Littoral,Haie Vive,2025-07,20.91,0
+Littoral,Haie Vive,2025-08,19.35,0
+Littoral,Haie Vive,2025-09,19.49,0
+Littoral,Haie Vive,2025-10,21.39,0
+Littoral,Haie Vive,2025-11,19.26,0
+Littoral,Haie Vive,2025-12,20.90,0
+Littoral,Haie Vive,-- sous-total zone --,244.60,1
+Littoral,Houéyiho,2025-01,14.14,0
+Littoral,Houéyiho,2025-02,13.65,0
+Littoral,Houéyiho,2025-03,15.04,0
+Littoral,Houéyiho,2025-04,14.92,0
+Littoral,Houéyiho,2025-05,13.80,0
+Littoral,Houéyiho,2025-06,13.14,0
+Littoral,Houéyiho,2025-07,13.98,0
+Littoral,Houéyiho,2025-08,13.28,0
+Littoral,Houéyiho,2025-09,13.51,0
+Littoral,Houéyiho,2025-10,15.33,0
+Littoral,Houéyiho,2025-11,13.50,0
+Littoral,Houéyiho,2025-12,15.08,0
+Littoral,Houéyiho,-- sous-total zone --,169.37,1
+Littoral,Sikècodji,2025-01,6.64,0
+Littoral,Sikècodji,2025-02,6.24,0
+Littoral,Sikècodji,2025-03,7.06,0
+Littoral,Sikècodji,2025-04,6.75,0
+Littoral,Sikècodji,2025-05,6.70,0
+Littoral,Sikècodji,2025-06,6.47,0
+Littoral,Sikècodji,2025-07,6.68,0
+Littoral,Sikècodji,2025-08,6.78,0
+Littoral,Sikècodji,2025-09,6.57,0
+Littoral,Sikècodji,2025-10,7.04,0
+Littoral,Sikècodji,2025-11,6.70,0
+Littoral,Sikècodji,2025-12,7.02,0
+Littoral,Sikècodji,-- sous-total zone --,80.66,1
+Littoral,Zogbo,2025-01,24.94,0
+Littoral,Zogbo,2025-02,23.65,0
+Littoral,Zogbo,2025-03,25.55,0
+Littoral,Zogbo,2025-04,25.33,0
+Littoral,Zogbo,2025-05,24.69,0
+Littoral,Zogbo,2025-06,23.76,0
+Littoral,Zogbo,2025-07,25.40,0
+Littoral,Zogbo,2025-08,23.49,0
+Littoral,Zogbo,2025-09,24.01,0
+Littoral,Zogbo,2025-10,26.11,0
+Littoral,Zogbo,2025-11,23.88,0
+Littoral,Zogbo,2025-12,25.40,0
+Littoral,Zogbo,-- sous-total zone --,296.21,1
+Littoral,-- sous-total région --,,1816.22,3
+Ouémé,Avakpa,2025-01,9.28,0
+Ouémé,Avakpa,2025-02,8.58,0
+Ouémé,Avakpa,2025-03,10.01,0
+Ouémé,Avakpa,2025-04,9.41,0
+Ouémé,Avakpa,2025-05,9.24,0
+Ouémé,Avakpa,2025-06,8.82,0
+Ouémé,Avakpa,2025-07,8.88,0
+Ouémé,Avakpa,2025-08,8.76,0
+Ouémé,Avakpa,2025-09,8.51,0
+Ouémé,Avakpa,2025-10,9.36,0
+Ouémé,Avakpa,2025-11,9.24,0
+Ouémé,Avakpa,2025-12,9.42,0
+Ouémé,Avakpa,-- sous-total zone --,109.53,1
+Ouémé,Djègan-Kpèvi,2025-01,2.52,0
+Ouémé,Djègan-Kpèvi,2025-02,2.30,0
+Ouémé,Djègan-Kpèvi,2025-03,2.72,0
+Ouémé,Djègan-Kpèvi,2025-04,2.58,0
+Ouémé,Djègan-Kpèvi,2025-05,2.54,0
+Ouémé,Djègan-Kpèvi,2025-06,2.43,0
+Ouémé,Djègan-Kpèvi,2025-07,2.45,0
+Ouémé,Djègan-Kpèvi,2025-08,2.42,0
+Ouémé,Djègan-Kpèvi,2025-09,2.36,0
+Ouémé,Djègan-Kpèvi,2025-10,2.56,0
+Ouémé,Djègan-Kpèvi,2025-11,2.57,0
+Ouémé,Djègan-Kpèvi,2025-12,2.58,0
+Ouémé,Djègan-Kpèvi,-- sous-total zone --,30.05,1
+Ouémé,Dowa,2025-01,8.47,0
+Ouémé,Dowa,2025-02,8.02,0
+Ouémé,Dowa,2025-03,9.13,0
+Ouémé,Dowa,2025-04,8.76,0
+Ouémé,Dowa,2025-05,8.53,0
+Ouémé,Dowa,2025-06,7.40,0
+Ouémé,Dowa,2025-07,8.30,0
+Ouémé,Dowa,2025-08,8.04,0
+Ouémé,Dowa,2025-09,7.89,0
+Ouémé,Dowa,2025-10,8.76,0
+Ouémé,Dowa,2025-11,8.56,0
+Ouémé,Dowa,2025-12,8.66,0
+Ouémé,Dowa,-- sous-total zone --,100.53,1
+Ouémé,Houinmè,2025-01,7.22,0
+Ouémé,Houinmè,2025-02,6.88,0
+Ouémé,Houinmè,2025-03,8.14,0
+Ouémé,Houinmè,2025-04,7.74,0
+Ouémé,Houinmè,2025-05,7.25,0
+Ouémé,Houinmè,2025-06,6.93,0
+Ouémé,Houinmè,2025-07,7.13,0
+Ouémé,Houinmè,2025-08,6.90,0
+Ouémé,Houinmè,2025-09,6.84,0
+Ouémé,Houinmè,2025-10,7.66,0
+Ouémé,Houinmè,2025-11,7.42,0
+Ouémé,Houinmè,2025-12,7.53,0
+Ouémé,Houinmè,-- sous-total zone --,87.64,1
+Ouémé,Ouando,2025-01,11.19,0
+Ouémé,Ouando,2025-02,10.29,0
+Ouémé,Ouando,2025-03,11.18,0
+Ouémé,Ouando,2025-04,10.67,0
+Ouémé,Ouando,2025-05,10.67,0
+Ouémé,Ouando,2025-06,10.05,0
+Ouémé,Ouando,2025-07,11.25,0
+Ouémé,Ouando,2025-08,10.30,0
+Ouémé,Ouando,2025-09,10.62,0
+Ouémé,Ouando,2025-10,11.07,0
+Ouémé,Ouando,2025-11,10.67,0
+Ouémé,Ouando,2025-12,11.14,0
+Ouémé,Ouando,-- sous-total zone --,129.10,1
+Ouémé,Tokpota,2025-01,5.54,0
+Ouémé,Tokpota,2025-02,5.28,0
+Ouémé,Tokpota,2025-03,6.01,0
+Ouémé,Tokpota,2025-04,5.80,0
+Ouémé,Tokpota,2025-05,5.59,0
+Ouémé,Tokpota,2025-06,5.31,0
+Ouémé,Tokpota,2025-07,5.49,0
+Ouémé,Tokpota,2025-08,5.21,0
+Ouémé,Tokpota,2025-09,5.16,0
+Ouémé,Tokpota,2025-10,5.79,0
+Ouémé,Tokpota,2025-11,5.62,0
+Ouémé,Tokpota,2025-12,5.68,0
+Ouémé,Tokpota,-- sous-total zone --,66.47,1
+Ouémé,-- sous-total région --,,523.31,3
+TOTAL GÉNÉRAL,,,4088.74,7

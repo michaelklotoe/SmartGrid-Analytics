@@ -1,0 +1,1887 @@
+{
+  "description": null,
+  "archived": false,
+  "view_count": 2,
+  "collection_position": null,
+  "dashcards": [
+    {
+      "size_x": 6,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": "Compteurs dont la dernière semaine reste sous 30 % de leur référence.",
+        "archived": false,
+        "view_count": 2,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "int8",
+            "semantic_type": null,
+            "lib/deduplicated-name": "compteurs",
+            "lib/original-name": "compteurs",
+            "name": "compteurs",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "compteurs",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "compteurs",
+              {
+                "base-type": "type/BigInteger"
+              }
+            ],
+            "effective_type": "type/BigInteger",
+            "lib/desired-column-alias": "compteurs",
+            "display_name": "compteurs",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 1,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": null,
+                  "min": 13.0,
+                  "q1": 13.0,
+                  "q3": 13.0,
+                  "excess-kurtosis": null,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 1.0,
+                  "top-3-fraction": 1.0,
+                  "max": 13.0,
+                  "sd": 0.0,
+                  "avg": 13.0
+                }
+              }
+            },
+            "base_type": "type/BigInteger"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 24,
+        "database_id": 2,
+        "metabot_chart_id": null,
+        "enable_embedding": false,
+        "collection_id": 5,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "Compteurs en anomalie actuellement",
+        "public_uuid_prefix": null,
+        "document_id": null,
+        "last_used_at": "2026-12-11T14:46:33.112208Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": null,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-11T14:44:19.611277Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "display-name": "Région",
+                  "id": "region",
+                  "name": "region",
+                  "type": "text"
+                },
+                {
+                  "display-name": "Segment",
+                  "id": "segment",
+                  "name": "segment",
+                  "type": "text"
+                },
+                {
+                  "display-name": "Zone",
+                  "id": "zone",
+                  "name": "zone",
+                  "type": "text"
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT count(*) AS compteurs FROM dm_technique.mv_compteurs_suspects\nWHERE anomalie_en_cours [[AND region = {{region}}]] [[AND segment = {{segment}}]] [[AND zone = {{zone}}]]"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "dimension_mappings": null,
+        "id": 53,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "metabot_conversation_id": null,
+        "display": "scalar",
+        "archived_directly": false,
+        "entity_id": "dkngRnMPOD_mObBMuLx1E",
+        "collection_preview": true,
+        "visualization_settings": {
+          "card.title": "Compteurs en anomalie actuellement"
+        },
+        "metabase_version": "v0.65.9.3 (c0f26f0)",
+        "parameters": [],
+        "dashboard_id": null,
+        "created_at": "2026-12-11T14:44:19.611277Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-11T14:44:21.867403Z",
+      "col": 0,
+      "id": 53,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_region",
+          "card_id": 53,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "region"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_segment",
+          "card_id": 53,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "segment"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_zone",
+          "card_id": 53,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "zone"
+            ]
+          ]
+        }
+      ],
+      "card_id": 53,
+      "entity_id": "ezwdL5weGu9bLmM0urPHq",
+      "visualization_settings": {},
+      "size_y": 4,
+      "dashboard_id": 4,
+      "created_at": "2026-12-11T14:44:21.867403Z",
+      "row": 3
+    },
+    {
+      "size_x": 24,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": "Liste triée par énergie perdue. Statut = statut actuel du compteur (SCD2) : « en_controle » = contrôle déjà programmé.",
+        "archived": false,
+        "view_count": 1,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "id_compteur",
+            "lib/original-name": "id_compteur",
+            "name": "id_compteur",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "id_compteur",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "id_compteur",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "id_compteur",
+            "display_name": "id_compteur",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 25,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "percent-blank": 0.0,
+                  "average-length": 9.0,
+                  "mode-fraction": 0.04,
+                  "top-3-fraction": 0.12
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "priorite",
+            "lib/original-name": "priorite",
+            "name": "priorite",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "priorite",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "priorite",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "priorite",
+            "display_name": "priorite",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 3,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "percent-blank": 0.0,
+                  "average-length": 6.36,
+                  "mode-fraction": 0.68,
+                  "top-3-fraction": 1.0
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "segment",
+            "lib/original-name": "segment",
+            "name": "segment",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "segment",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "segment",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "segment",
+            "display_name": "segment",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 2,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "percent-blank": 0.0,
+                  "average-length": 6.32,
+                  "mode-fraction": 0.84,
+                  "top-3-fraction": 1.0
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "zone",
+            "lib/original-name": "zone",
+            "name": "zone",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "zone",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "zone",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "zone",
+            "display_name": "zone",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 16,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "percent-blank": 0.0,
+                  "average-length": 6.92,
+                  "mode-fraction": 0.16,
+                  "top-3-fraction": 0.32
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "commune",
+            "lib/original-name": "commune",
+            "name": "commune",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "commune",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "commune",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "commune",
+            "display_name": "commune",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "percent-blank": 0.0,
+                  "average-length": 9.4,
+                  "mode-fraction": 0.48,
+                  "top-3-fraction": 0.96
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "statut_actuel",
+            "lib/original-name": "statut_actuel",
+            "name": "statut_actuel",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "statut_actuel",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "statut_actuel",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "statut_actuel",
+            "display_name": "statut_actuel",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 2,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "percent-blank": 0.0,
+                  "average-length": 6.44,
+                  "mode-fraction": 0.76,
+                  "top-3-fraction": 1.0
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "date",
+            "semantic_type": null,
+            "lib/deduplicated-name": "premiere_alerte",
+            "lib/original-name": "premiere_alerte",
+            "name": "premiere_alerte",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "premiere_alerte",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "premiere_alerte",
+              {
+                "base-type": "type/Date"
+              }
+            ],
+            "effective_type": "type/Date",
+            "lib/desired-column-alias": "premiere_alerte",
+            "display_name": "premiere_alerte",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 23,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/DateTime": {
+                  "earliest": "2024-04-29",
+                  "latest": "2025-10-27",
+                  "mode-fraction": 0.08,
+                  "top-3-fraction": 0.2
+                }
+              }
+            },
+            "base_type": "type/Date"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "chute_pct",
+            "lib/original-name": "chute_pct",
+            "name": "chute_pct",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "chute_pct",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "chute_pct",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "chute_pct",
+            "display_name": "chute_pct",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 22,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": 0.880577123517664,
+                  "min": 70.1,
+                  "q1": 74.3,
+                  "q3": 85.3,
+                  "excess-kurtosis": -0.6859274459353983,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 0.08,
+                  "top-3-fraction": 0.24,
+                  "max": 97.6,
+                  "sd": 9.142734820610299,
+                  "avg": 80.328
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "kwh_sem_reference",
+            "lib/original-name": "kwh_sem_reference",
+            "name": "kwh_sem_reference",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "kwh_sem_reference",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "kwh_sem_reference",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "kwh_sem_reference",
+            "display_name": "kwh_sem_reference",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 25,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": 3.383637639080804,
+                  "min": 28.5,
+                  "q1": 46.5,
+                  "q3": 87.1,
+                  "excess-kurtosis": 12.804995937737866,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 0.04,
+                  "top-3-fraction": 0.12,
+                  "max": 501.5,
+                  "sd": 98.10983759712036,
+                  "avg": 95.07600000000002
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "kwh_derniere_semaine",
+            "lib/original-name": "kwh_derniere_semaine",
+            "name": "kwh_derniere_semaine",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "kwh_derniere_semaine",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "kwh_derniere_semaine",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "kwh_derniere_semaine",
+            "display_name": "kwh_derniere_semaine",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 25,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": 3.7489725291168776,
+                  "min": 4.3,
+                  "q1": 10.7,
+                  "q3": 81.3,
+                  "excess-kurtosis": 16.028045567508244,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 0.04,
+                  "top-3-fraction": 0.12,
+                  "max": 560.5,
+                  "sd": 112.90623203939336,
+                  "avg": 68.484
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "kwh_perdus_estimes",
+            "lib/original-name": "kwh_perdus_estimes",
+            "name": "kwh_perdus_estimes",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "kwh_perdus_estimes",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "kwh_perdus_estimes",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "kwh_perdus_estimes",
+            "display_name": "kwh_perdus_estimes",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 20,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": 3.096110590919695,
+                  "min": 0.0,
+                  "q1": 96.0,
+                  "q3": 2210.0,
+                  "excess-kurtosis": 11.39022089765146,
+                  "zero-fraction": 0.24,
+                  "mode-fraction": 0.24,
+                  "top-3-fraction": 0.32,
+                  "max": 12441.0,
+                  "sd": 2662.5177539314172,
+                  "avg": 1652.9600000000003
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          },
+          {
+            "database_type": "bool",
+            "semantic_type": null,
+            "lib/deduplicated-name": "anomalie_en_cours",
+            "lib/original-name": "anomalie_en_cours",
+            "name": "anomalie_en_cours",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "anomalie_en_cours",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "anomalie_en_cours",
+              {
+                "base-type": "type/Boolean"
+              }
+            ],
+            "effective_type": "type/Boolean",
+            "lib/desired-column-alias": "anomalie_en_cours",
+            "display_name": "anomalie_en_cours",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 2,
+                "nil%": 0.0
+              }
+            },
+            "base_type": "type/Boolean"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 24,
+        "database_id": 2,
+        "metabot_chart_id": null,
+        "enable_embedding": false,
+        "collection_id": 5,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "13 compteurs à contrôler en priorité (cliquer sur un compteur pour afficher son historique)",
+        "public_uuid_prefix": null,
+        "document_id": null,
+        "last_used_at": "2026-12-11T14:46:33.112208Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": null,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-11T14:44:21.037797Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "display-name": "Région",
+                  "id": "region",
+                  "name": "region",
+                  "type": "text"
+                },
+                {
+                  "display-name": "Segment",
+                  "id": "segment",
+                  "name": "segment",
+                  "type": "text"
+                },
+                {
+                  "display-name": "Zone",
+                  "id": "zone",
+                  "name": "zone",
+                  "type": "text"
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT id_compteur, priorite, segment, zone, commune, statut_actuel,\npremiere_alerte, chute_pct, kwh_sem_reference, kwh_derniere_semaine,\nkwh_perdus_estimes, anomalie_en_cours\nFROM dm_technique.mv_compteurs_suspects WHERE 1 = 1 [[AND region = {{region}}]] [[AND segment = {{segment}}]] [[AND zone = {{zone}}]]\nORDER BY anomalie_en_cours DESC, kwh_perdus_estimes DESC"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "dimension_mappings": null,
+        "id": 56,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "metabot_conversation_id": null,
+        "display": "table",
+        "archived_directly": false,
+        "entity_id": "gdhhSPjCPXs4j2ETbSEbr",
+        "collection_preview": true,
+        "visualization_settings": {
+          "card.title": "13 compteurs à contrôler en priorité (cliquer sur un compteur pour afficher son historique)",
+          "column_settings": {
+            "[\"name\",\"chute_pct\"]": {
+              "suffix": " %"
+            }
+          }
+        },
+        "metabase_version": "v0.65.9.3 (c0f26f0)",
+        "parameters": [],
+        "dashboard_id": null,
+        "created_at": "2026-12-11T14:44:21.037797Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-11T14:44:21.867403Z",
+      "col": 0,
+      "id": 56,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_region",
+          "card_id": 56,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "region"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_segment",
+          "card_id": 56,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "segment"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_zone",
+          "card_id": 56,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "zone"
+            ]
+          ]
+        }
+      ],
+      "card_id": 56,
+      "entity_id": "NLDvE0Zz0A7xNNSwqKqWW",
+      "visualization_settings": {
+        "column_settings": {
+          "[\"name\",\"id_compteur\"]": {
+            "click_behavior": {
+              "type": "crossfilter",
+              "parameterMapping": {
+                "p_compteur": {
+                  "id": "p_compteur",
+                  "source": {
+                    "type": "column",
+                    "id": "id_compteur",
+                    "name": "id_compteur"
+                  },
+                  "target": {
+                    "type": "parameter",
+                    "id": "p_compteur"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "size_y": 7,
+      "dashboard_id": 4,
+      "created_at": "2026-12-11T14:44:21.867403Z",
+      "row": 7
+    },
+    {
+      "size_x": 10,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": "kWh par demi-heure du compteur à la date choisie, comparés à la médiane des 4 mêmes jours de semaine précédents.",
+        "archived": false,
+        "view_count": 1,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "demi_heure",
+            "lib/original-name": "demi_heure",
+            "name": "demi_heure",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "demi_heure",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "demi_heure",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "demi_heure",
+            "display_name": "demi_heure",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 48,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "percent-blank": 0.0,
+                  "average-length": 11.0,
+                  "mode-fraction": 0.020833333333333332,
+                  "top-3-fraction": 0.0625
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "kwh_du_jour",
+            "lib/original-name": "kwh_du_jour",
+            "name": "kwh_du_jour",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "kwh_du_jour",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "kwh_du_jour",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "kwh_du_jour",
+            "display_name": "kwh_du_jour",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 41,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": 0.028831091731770578,
+                  "min": 0.051,
+                  "q1": 0.064,
+                  "q3": 0.317,
+                  "excess-kurtosis": -1.587879815849469,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 0.08333333333333333,
+                  "top-3-fraction": 0.16666666666666666,
+                  "max": 0.447,
+                  "sd": 0.1288704043487925,
+                  "avg": 0.21031249999999999
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "kwh_habituel",
+            "lib/original-name": "kwh_habituel",
+            "name": "kwh_habituel",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "kwh_habituel",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "kwh_habituel",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "kwh_habituel",
+            "display_name": "kwh_habituel",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 44,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": 0.1261862257871926,
+                  "min": 0.046,
+                  "q1": 0.059,
+                  "q3": 0.321,
+                  "excess-kurtosis": -1.343993657034997,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 0.041666666666666664,
+                  "top-3-fraction": 0.125,
+                  "max": 0.499,
+                  "sd": 0.14140856128846568,
+                  "avg": 0.22195833333333329
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 24,
+        "database_id": 2,
+        "metabot_chart_id": null,
+        "enable_embedding": false,
+        "collection_id": 5,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "Courbe de charge du jour choisi (drill-through jusqu'à la demi-heure)",
+        "public_uuid_prefix": null,
+        "document_id": null,
+        "last_used_at": "2026-12-11T14:46:33.112208Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": null,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-11T14:44:21.588161Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "default": "CPT-00281",
+                  "id": "compteur",
+                  "name": "compteur",
+                  "display-name": "Compteur",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "default": "2025-12-15",
+                  "id": "jour",
+                  "name": "jour",
+                  "display-name": "Jour",
+                  "type": "date",
+                  "required": true
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "WITH cpt AS (SELECT sk_compteur FROM dw.dim_compteur WHERE id_compteur = {{compteur}}),\njour AS (SELECT id_date, date FROM dw.dim_date WHERE date = {{jour}}),\nref AS (SELECT f.id_temps, percentile_cont(0.5) WITHIN GROUP (ORDER BY f.kwh) AS kwh\nFROM dw.fait_consommation f JOIN dw.dim_date d USING (id_date)\nWHERE f.sk_compteur IN (SELECT sk_compteur FROM cpt)\nAND d.date IN (SELECT date - 7 * k FROM jour, generate_series(1, 4) k)\nGROUP BY f.id_temps)\nSELECT t.libelle AS demi_heure, round(f.kwh, 3) AS kwh_du_jour,\nround(r.kwh::numeric, 3) AS kwh_habituel\nFROM dw.fait_consommation f\nJOIN dw.dim_temps t USING (id_temps)\nLEFT JOIN ref r USING (id_temps)\nWHERE f.sk_compteur IN (SELECT sk_compteur FROM cpt)\nAND f.id_date = (SELECT id_date FROM jour)\nORDER BY f.id_temps"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "dimension_mappings": null,
+        "id": 58,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "metabot_conversation_id": null,
+        "display": "line",
+        "archived_directly": false,
+        "entity_id": "En15PnbTuRdZoXLKpqF5f",
+        "collection_preview": true,
+        "visualization_settings": {
+          "graph.dimensions": [
+            "demi_heure"
+          ],
+          "graph.y_axis.title_text": "kWh / demi-heure",
+          "card.title": "Courbe de charge du jour choisi (drill-through jusqu'à la demi-heure)",
+          "graph.metrics": [
+            "kwh_du_jour",
+            "kwh_habituel"
+          ]
+        },
+        "metabase_version": "v0.65.9.3 (c0f26f0)",
+        "parameters": [],
+        "dashboard_id": null,
+        "created_at": "2026-12-11T14:44:21.588161Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-11T14:44:21.867403Z",
+      "col": 14,
+      "id": 58,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_compteur",
+          "card_id": 58,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "compteur"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_jour",
+          "card_id": 58,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "jour"
+            ]
+          ]
+        }
+      ],
+      "card_id": 58,
+      "entity_id": "Yyw_dCL65zqjEhoea-nrL",
+      "visualization_settings": {},
+      "size_y": 8,
+      "dashboard_id": 4,
+      "created_at": "2026-12-11T14:44:21.867403Z",
+      "row": 14
+    },
+    {
+      "size_x": 6,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": "Σ (référence hebdomadaire × semaines depuis la 1re alerte − consommation mesurée) pour les anomalies en cours.",
+        "archived": false,
+        "view_count": 1,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "mwh",
+            "lib/original-name": "mwh",
+            "name": "mwh",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "mwh",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "mwh",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "mwh",
+            "display_name": "mwh",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 1,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": null,
+                  "min": 39.0,
+                  "q1": 39.0,
+                  "q3": 39.0,
+                  "excess-kurtosis": null,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 1.0,
+                  "top-3-fraction": 1.0,
+                  "max": 39.0,
+                  "sd": 0.0,
+                  "avg": 39.0
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 24,
+        "database_id": 2,
+        "metabot_chart_id": null,
+        "enable_embedding": false,
+        "collection_id": 5,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "Énergie non facturée estimée (MWh)",
+        "public_uuid_prefix": null,
+        "document_id": null,
+        "last_used_at": "2026-12-11T14:46:33.112208Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": null,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-11T14:44:20.081239Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "display-name": "Région",
+                  "id": "region",
+                  "name": "region",
+                  "type": "text"
+                },
+                {
+                  "display-name": "Segment",
+                  "id": "segment",
+                  "name": "segment",
+                  "type": "text"
+                },
+                {
+                  "display-name": "Zone",
+                  "id": "zone",
+                  "name": "zone",
+                  "type": "text"
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT round(sum(kwh_perdus_estimes) / 1000, 1) AS mwh\nFROM dm_technique.mv_compteurs_suspects WHERE anomalie_en_cours [[AND region = {{region}}]] [[AND segment = {{segment}}]] [[AND zone = {{zone}}]]"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "dimension_mappings": null,
+        "id": 54,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "metabot_conversation_id": null,
+        "display": "scalar",
+        "archived_directly": false,
+        "entity_id": "pmfFJg7vJdmUgs5cjZJvj",
+        "collection_preview": true,
+        "visualization_settings": {
+          "card.title": "Énergie non facturée estimée (MWh)"
+        },
+        "metabase_version": "v0.65.9.3 (c0f26f0)",
+        "parameters": [],
+        "dashboard_id": null,
+        "created_at": "2026-12-11T14:44:20.081239Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-11T14:44:21.867403Z",
+      "col": 6,
+      "id": 54,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_region",
+          "card_id": 54,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "region"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_segment",
+          "card_id": 54,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "segment"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_zone",
+          "card_id": 54,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "zone"
+            ]
+          ]
+        }
+      ],
+      "card_id": 54,
+      "entity_id": "v0Z20OmS6aG7fBXqgDAVw",
+      "visualization_settings": {},
+      "size_y": 4,
+      "dashboard_id": 4,
+      "created_at": "2026-12-11T14:44:21.867403Z",
+      "row": 3
+    },
+    {
+      "size_x": 12,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": "Nombre de compteurs suspects (anomalie en cours) par zone.",
+        "archived": false,
+        "view_count": 1,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "zone",
+            "lib/original-name": "zone",
+            "name": "zone",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "zone",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "zone",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "zone",
+            "display_name": "zone",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 10,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "percent-blank": 0.0,
+                  "average-length": 7.2,
+                  "mode-fraction": 0.1,
+                  "top-3-fraction": 0.3
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "int8",
+            "semantic_type": null,
+            "lib/deduplicated-name": "compteurs",
+            "lib/original-name": "compteurs",
+            "name": "compteurs",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "compteurs",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "compteurs",
+              {
+                "base-type": "type/BigInteger"
+              }
+            ],
+            "effective_type": "type/BigInteger",
+            "lib/desired-column-alias": "compteurs",
+            "display_name": "compteurs",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 2,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": 1.035098339013531,
+                  "min": 1.0,
+                  "q1": 1.0,
+                  "q3": 2.0,
+                  "excess-kurtosis": -1.2244897959183683,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 0.7,
+                  "top-3-fraction": 1.0,
+                  "max": 2.0,
+                  "sd": 0.48304589153964794,
+                  "avg": 1.2999999999999998
+                }
+              }
+            },
+            "base_type": "type/BigInteger"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 24,
+        "database_id": 2,
+        "metabot_chart_id": null,
+        "enable_embedding": false,
+        "collection_id": 5,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "Les compteurs suspects sont dispersés dans 10 zones : pas de foyer géographique",
+        "public_uuid_prefix": null,
+        "document_id": null,
+        "last_used_at": "2026-12-11T14:46:33.112208Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": null,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-11T14:44:20.526824Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "display-name": "Région",
+                  "id": "region",
+                  "name": "region",
+                  "type": "text"
+                },
+                {
+                  "display-name": "Segment",
+                  "id": "segment",
+                  "name": "segment",
+                  "type": "text"
+                },
+                {
+                  "display-name": "Zone",
+                  "id": "zone",
+                  "name": "zone",
+                  "type": "text"
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT zone, count(*) AS compteurs FROM dm_technique.mv_compteurs_suspects\nWHERE anomalie_en_cours [[AND region = {{region}}]] [[AND segment = {{segment}}]] [[AND zone = {{zone}}]] GROUP BY zone ORDER BY 2 DESC"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "dimension_mappings": null,
+        "id": 55,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "metabot_conversation_id": null,
+        "display": "row",
+        "archived_directly": false,
+        "entity_id": "WkppVNdEv61fYKtSlE61I",
+        "collection_preview": true,
+        "visualization_settings": {
+          "card.title": "Les compteurs suspects sont dispersés dans 10 zones : pas de foyer géographique"
+        },
+        "metabase_version": "v0.65.9.3 (c0f26f0)",
+        "parameters": [],
+        "dashboard_id": null,
+        "created_at": "2026-12-11T14:44:20.526824Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-11T14:44:21.867403Z",
+      "col": 12,
+      "id": 55,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_region",
+          "card_id": 55,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "region"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_segment",
+          "card_id": 55,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "segment"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_zone",
+          "card_id": 55,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "zone"
+            ]
+          ]
+        }
+      ],
+      "card_id": 55,
+      "entity_id": "En1UwDXBTeWGJWc8HSYaj",
+      "visualization_settings": {},
+      "size_y": 4,
+      "dashboard_id": 4,
+      "created_at": "2026-12-11T14:44:21.867403Z",
+      "row": 3
+    },
+    {
+      "size_x": 14,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": "kWh par jour et moyenne glissante 28 jours. Une chute brutale et durable signale une fraude probable ; une chute suivie d'un retour, une panne.",
+        "archived": false,
+        "view_count": 1,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "date",
+            "semantic_type": null,
+            "lib/deduplicated-name": "date",
+            "lib/original-name": "date",
+            "name": "date",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "date",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "date",
+              {
+                "base-type": "type/Date"
+              }
+            ],
+            "effective_type": "type/Date",
+            "lib/desired-column-alias": "date",
+            "display_name": "date",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 731,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/DateTime": {
+                  "earliest": "2024-01-01",
+                  "latest": "2025-12-31",
+                  "mode-fraction": 0.0013679890560875513,
+                  "top-3-fraction": 0.004103967168262654
+                }
+              }
+            },
+            "base_type": "type/Date"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "kwh_jour",
+            "lib/original-name": "kwh_jour",
+            "name": "kwh_jour",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "kwh_jour",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "kwh_jour",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "kwh_jour",
+            "display_name": "kwh_jour",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 567,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": 0.8068019350741381,
+                  "min": 5.0,
+                  "q1": 9.45,
+                  "q3": 38.2,
+                  "excess-kurtosis": -1.0931202307026315,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 0.004103967168262654,
+                  "top-3-fraction": 0.009575923392612859,
+                  "max": 56.53,
+                  "sd": 15.330342971907125,
+                  "avg": 20.46965800273596
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "moyenne_28_jours",
+            "lib/original-name": "moyenne_28_jours",
+            "name": "moyenne_28_jours",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "moyenne_28_jours",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "moyenne_28_jours",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "moyenne_28_jours",
+            "display_name": "moyenne_28_jours",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 411,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": 0.5714579555898246,
+                  "min": 8.67,
+                  "q1": 9.47,
+                  "q3": 39.44,
+                  "excess-kurtosis": -1.6227748554902204,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 0.004103967168262654,
+                  "top-3-fraction": 0.012311901504787962,
+                  "max": 43.76,
+                  "sd": 14.709278940294363,
+                  "avg": 21.015745554035558
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 24,
+        "database_id": 2,
+        "metabot_chart_id": null,
+        "enable_embedding": false,
+        "collection_id": 5,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "Historique de consommation journalière du compteur sélectionné",
+        "public_uuid_prefix": null,
+        "document_id": null,
+        "last_used_at": "2026-12-11T14:46:33.112208Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": null,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-11T14:44:21.373817Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "default": "CPT-00281",
+                  "id": "compteur",
+                  "name": "compteur",
+                  "display-name": "Compteur",
+                  "type": "text",
+                  "required": true
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT date, round(kwh, 2) AS kwh_jour,\nround(avg(kwh) OVER (ORDER BY date ROWS BETWEEN 27 PRECEDING AND CURRENT ROW), 2)\nAS moyenne_28_jours\nFROM dm_technique.mv_conso_journaliere_compteur\nWHERE id_compteur = {{compteur}} ORDER BY date"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "dimension_mappings": null,
+        "id": 57,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "metabot_conversation_id": null,
+        "display": "line",
+        "archived_directly": false,
+        "entity_id": "TdsigF6XVTx64Brae5SET",
+        "collection_preview": true,
+        "visualization_settings": {
+          "graph.dimensions": [
+            "date"
+          ],
+          "graph.y_axis.title_text": "kWh / jour",
+          "card.title": "Historique de consommation journalière du compteur sélectionné",
+          "graph.metrics": [
+            "kwh_jour",
+            "moyenne_28_jours"
+          ]
+        },
+        "metabase_version": "v0.65.9.3 (c0f26f0)",
+        "parameters": [],
+        "dashboard_id": null,
+        "created_at": "2026-12-11T14:44:21.373817Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-11T14:44:21.867403Z",
+      "col": 0,
+      "id": 57,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_compteur",
+          "card_id": 57,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "compteur"
+            ]
+          ]
+        }
+      ],
+      "card_id": 57,
+      "entity_id": "njPgYj-hQjoG8roifeG0o",
+      "visualization_settings": {},
+      "size_y": 8,
+      "dashboard_id": 4,
+      "created_at": "2026-12-11T14:44:21.867403Z",
+      "row": 14
+    },
+    {
+      "size_x": 24,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "query_average_duration": null,
+        "download_perms": "none"
+      },
+      "updated_at": "2026-12-11T14:44:21.867403Z",
+      "col": 0,
+      "id": 52,
+      "parameter_mappings": [],
+      "card_id": null,
+      "entity_id": "rIuNHJGPigOVmOwR3TZhs",
+      "visualization_settings": {
+        "text": "**Contrôle des pertes** · décision : quels compteurs contrôler cette semaine. Cliquez sur un identifiant de compteur dans la liste pour afficher son historique et sa courbe de charge.",
+        "virtual_card": {
+          "name": null,
+          "display": "text",
+          "visualization_settings": {},
+          "dataset_query": {},
+          "archived": false
+        }
+      },
+      "size_y": 3,
+      "dashboard_id": 4,
+      "created_at": "2026-12-11T14:44:21.867403Z",
+      "row": 0
+    }
+  ],
+  "embedding_type": null,
+  "creator": {
+    "email": "admin@smartgrid.bj",
+    "first_name": "Cellule",
+    "is_data_analyst": false,
+    "last_login": "2026-12-11T14:46:43.250412Z",
+    "is_qbnewb": true,
+    "is_superuser": true,
+    "id": 1,
+    "last_name": "Data",
+    "tenant_id": null,
+    "date_joined": "2026-12-11T14:44:02.597186Z",
+    "common_name": "Cellule Data"
+  },
+  "initially_published_at": null,
+  "can_write": true,
+  "can_set_cache_policy": true,
+  "tabs": [],
+  "enable_embedding": false,
+  "collection_id": 5,
+  "show_in_getting_started": false,
+  "name": "3 · Vue opérationnelle - Contrôle des pertes",
+  "is_remote_synced": false,
+  "width": "fixed",
+  "public_uuid_prefix": null,
+  "caveats": null,
+  "collection_authority_level": null,
+  "creator_id": 1,
+  "can_restore": false,
+  "moderation_reviews": [],
+  "updated_at": "2026-12-11T14:44:19.077932Z",
+  "made_public_by_id": null,
+  "embedding_params": null,
+  "cache_ttl": null,
+  "last_used_param_values": {
+    "p_compteur": [
+      "CPT-00430"
+    ],
+    "p_jour": "2025-01-29"
+  },
+  "id": 4,
+  "last_viewed_at": "2026-12-11T14:46:33.006193Z",
+  "position": null,
+  "archived_directly": false,
+  "entity_id": "EPd0iiTPBBPO_61IrPeov",
+  "param_fields": {},
+  "last-edit-info": {
+    "id": 1,
+    "email": "admin@smartgrid.bj",
+    "first_name": "Cellule",
+    "last_name": "Data",
+    "timestamp": "2026-12-11T14:44:22.278683Z"
+  },
+  "collection": {
+    "authority_level": null,
+    "description": "Projet M2 Data Science - IMSP",
+    "archived": false,
+    "slug": "smartgrid_analytics",
+    "archive_operation_id": null,
+    "name": "SmartGrid Analytics",
+    "is_remote_synced": false,
+    "personal_owner_id": null,
+    "type": null,
+    "is_sample": false,
+    "effective_location": "/",
+    "id": 5,
+    "archived_directly": null,
+    "entity_id": "EY4PvyoixqUKozY3FmOJk",
+    "location": "/",
+    "namespace": null,
+    "is_personal": false,
+    "created_at": "2026-12-11T14:44:09.043883Z"
+  },
+  "parameters": [
+    {
+      "id": "p_region",
+      "name": "Région",
+      "slug": "region",
+      "type": "string/=",
+      "sectionId": "string",
+      "values_query_type": "list",
+      "values_source_type": "static-list",
+      "values_source_config": {
+        "values": [
+          "Atlantique",
+          "Borgou",
+          "Littoral",
+          "Ouémé"
+        ]
+      }
+    },
+    {
+      "id": "p_segment",
+      "name": "Segment",
+      "slug": "segment",
+      "type": "string/=",
+      "sectionId": "string",
+      "values_query_type": "list",
+      "values_source_type": "static-list",
+      "values_source_config": {
+        "values": [
+          "Ménage",
+          "Commerce",
+          "Industrie",
+          "Administration"
+        ]
+      }
+    },
+    {
+      "id": "p_zone",
+      "name": "Zone",
+      "slug": "zone",
+      "type": "string/=",
+      "sectionId": "string",
+      "values_query_type": "list",
+      "values_source_type": "static-list",
+      "values_source_config": {
+        "values": [
+          "Agla",
+          "Akassato",
+          "Akpakpa",
+          "Albarika",
+          "Avakpa",
+          "Banikanni",
+          "Cadjèhoun",
+          "Calavi-Centre",
+          "Dantokpa",
+          "Djègan-Kpèvi",
+          "Dowa",
+          "Fidjrossè",
+          "Gbégamey",
+          "Godomey",
+          "Haie Vive",
+          "Houéyiho",
+          "Houinmè",
+          "Ladjifarani",
+          "Ouando",
+          "Ouèdo",
+          "Sikècodji",
+          "Tankpè",
+          "Titirou",
+          "Togba",
+          "Tokpota",
+          "Tourou",
+          "Zinvié",
+          "Zogbo",
+          "Zongo"
+        ]
+      }
+    },
+    {
+      "id": "p_compteur",
+      "name": "Compteur",
+      "slug": "compteur",
+      "type": "string/=",
+      "sectionId": "string",
+      "default": "CPT-00281",
+      "required": true
+    },
+    {
+      "id": "p_jour",
+      "name": "Jour",
+      "slug": "jour",
+      "type": "date/single",
+      "sectionId": "date",
+      "default": "2025-12-15",
+      "required": true
+    }
+  ],
+  "auto_apply_filters": true,
+  "created_at": "2026-12-11T14:44:19.077932Z",
+  "public_uuid": null,
+  "points_of_interest": null,
+  "can_delete": false
+}

@@ -1,0 +1,9 @@
+kpi,unite,valeur_2025,valeur_2024,objectif,statut,seuils
+Consommation totale,MWh,4088.74,3754.99,3980.29,VERT,"écart à la prévision (N-1 +6 %) : vert ≤ 3 %, orange ≤ 6 %"
+Variation N / N-1,%,8.89,,6.00,VERT,vert 3 à 10 % ; orange 0-3 % ou 10-15 % ; rouge < 0 ou > 15 %
+Facteur de pointe,ratio,1.38,1.38,1.20,ORANGE,"vert ≤ 1,2 ; orange ≤ 1,4 ; rouge > 1,4"
+Part heures creuses,%,16.85,17.03,25.00,ROUGE,vert ≥ 25 % ; orange 20-25 % ; rouge < 20 %
+SAIDI,h / client / an,21.64,20.72,12.00,ROUGE,vert ≤ 12 h ; orange ≤ 20 h ; rouge > 20 h
+SAIFI,coupures / client / an,17.44,16.49,10.00,ROUGE,vert ≤ 10 ; orange ≤ 15 ; rouge > 15
+Taux de compteurs suspects,%,2.60,,2.00,ORANGE,vert < 2 % ; orange ≤ 5 % ; rouge > 5 %
+Chiffre d'affaires estimé,M FCFA,489.37,435.54,470.39,VERT,objectif N-1 +8 % : vert ≥ 100 % ; orange ≥ 95 % ; rouge < 95 %

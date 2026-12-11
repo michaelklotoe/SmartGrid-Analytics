@@ -1,0 +1,56 @@
+// Modèle en flocon de l'entrepôt SmartGrid (rendu : dot -Tpng schema_dw.dot -o schema_dw.png)
+digraph DW {
+  graph [rankdir=LR, splines=true, nodesep=0.35, ranksep=0.9, fontname="DejaVu Sans", bgcolor="white", pad=0.3];
+  node  [shape=plain, fontname="DejaVu Sans", fontsize=10];
+  edge  [color="#8a96a3", arrowhead=crow, arrowtail=none, dir=both, arrowsize=0.8];
+
+  fait_conso [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#257de0"><font color="white"><b>Fait_Consommation</b></font></td></tr>
+    <tr><td bgcolor="#e8f1fc" align="left"><i>snapshot périodique · 1 compteur × 1 demi-heure</i></td></tr>
+    <tr><td align="left">id_date (FK, partition mensuelle)</td></tr>
+    <tr><td align="left">id_temps (FK) · sk_compteur (FK)</td></tr>
+    <tr><td align="left">id_client (FK) · id_zone (FK)</td></tr>
+    <tr><td align="left">sk_tarif (FK) · id_meteo (FK)</td></tr>
+    <tr><td align="left"><b>kwh · montant_estime · est_heure_pleine</b></td></tr>
+    <tr><td align="left">est_impute · id_lot</td></tr></table>>];
+
+  fait_inc [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#f47230"><font color="white"><b>Fait_Incidents</b></font></td></tr>
+    <tr><td bgcolor="#fdeee6" align="left"><i>transactionnel · 1 coupure</i></td></tr>
+    <tr><td align="left">id_incident (PK) · code_coupure</td></tr>
+    <tr><td align="left">id_date · id_temps · id_zone (FK)</td></tr>
+    <tr><td align="left">horodatage_debut · horodatage_fin · cause</td></tr>
+    <tr><td align="left"><b>duree_minutes · nb_clients_impactes</b></td></tr></table>>];
+
+  node [shape=plain];
+  dim_date [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#dfe5ea"><b>Dim_Date</b></td></tr>
+    <tr><td align="left">id_date AAAAMMJJ (PK)</td></tr><tr><td align="left">jour · semaine · mois · trimestre · année</td></tr>
+    <tr><td align="left">jour_ouvre · jour_ferie · saison</td></tr></table>>];
+  dim_temps [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#dfe5ea"><b>Dim_Temps</b> (48 lignes)</td></tr>
+    <tr><td align="left">id_temps · heure · demi-heure</td></tr><tr><td align="left">tranche · est_heure_pleine (HP/HC)</td></tr></table>>];
+  dim_cpt [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#f2a600"><b>Dim_Compteur</b> · SCD 2</td></tr>
+    <tr><td align="left">sk_compteur (PK) · id_compteur</td></tr><tr><td align="left">modèle · date_pose · <b>statut</b></td></tr>
+    <tr><td align="left">date_debut · date_fin · est_courant</td></tr></table>>];
+  dim_tarif [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#f2a600"><b>Dim_Tarif</b> · SCD 2</td></tr>
+    <tr><td align="left">sk_tarif (PK) · code_tarif</td></tr><tr><td align="left"><b>prix_kwh_hp · prix_kwh_hc</b> · date_effet</td></tr>
+    <tr><td align="left">date_debut · date_fin · est_courant</td></tr></table>>];
+  dim_client [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#dfe5ea"><b>Dim_Client</b></td></tr>
+    <tr><td align="left">id_client (PK) · code_client · nom</td></tr><tr><td align="left">id_type_client (FK) · id_zone (FK)</td></tr>
+    <tr><td align="left">puissance_souscrite_kva</td></tr></table>>];
+  dim_type [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#c9eee5"><b>Dim_TypeClient</b></td></tr>
+    <tr><td align="left">id_type_client · segment</td></tr></table>>];
+  dim_zone [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#dfe5ea"><b>Dim_Zone</b></td></tr>
+    <tr><td align="left">id_zone (PK) · quartier · commune</td></tr><tr><td align="left">id_region (FK) · latitude · longitude</td></tr></table>>];
+  dim_region [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#c9eee5"><b>Dim_Région</b></td></tr>
+    <tr><td align="left">id_region · nom_region · chef_lieu</td></tr></table>>];
+  dim_meteo [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#dfe5ea"><b>Dim_Météo</b></td></tr>
+    <tr><td align="left">id_meteo (PK) · id_region (FK)</td></tr><tr><td align="left">id_date · heure</td></tr>
+    <tr><td align="left">température · humidité · précipitations · catégorie</td></tr></table>>];
+
+  dim_date -> fait_conso; dim_temps -> fait_conso; dim_cpt -> fait_conso; dim_tarif -> fait_conso;
+  dim_client -> fait_conso; dim_zone -> fait_conso; dim_meteo -> fait_conso;
+  dim_date -> fait_inc; dim_temps -> fait_inc; dim_zone -> fait_inc;
+  dim_type -> dim_client [color="#00b894"]; dim_region -> dim_zone [color="#00b894"];
+  dim_region -> dim_meteo [color="#00b894"]; dim_zone -> dim_client [style=dashed];
+  {rank=same; fait_conso; fait_inc}
+}

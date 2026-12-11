@@ -1,0 +1,21 @@
+region,rang,zone,nb_coupures,duree_moyenne_min,saidi_zone_heures,minutes_clients
+Atlantique,1,Godomey,60,76,50.2,69275
+Atlantique,2,Zinvié,51,83,43.1,59485
+Atlantique,3,Tankpè,19,68,12.0,15124
+Atlantique,4,Calavi-Centre,14,67,10.5,12638
+Atlantique,5,Ouèdo,16,83,12.4,11874
+Borgou,1,Zongo,93,74,71.2,42712
+Borgou,2,Banikanni,74,78,68.9,37196
+Borgou,3,Tourou,25,76,22.8,27337
+Borgou,4,Albarika,20,124,24.9,23949
+Borgou,5,Titirou,22,80,20.2,10897
+Littoral,1,Dantokpa,71,67,48.6,78678
+Littoral,2,Akpakpa,56,96,60.7,72880
+Littoral,3,Sikècodji,17,71,11.6,18742
+Littoral,4,Zogbo,13,85,11.6,17418
+Littoral,5,Haie Vive,16,65,12.4,16355
+Ouémé,1,Ouando,51,95,51.0,36731
+Ouémé,2,Houinmè,20,77,17.5,10509
+Ouémé,3,Avakpa,16,54,9.2,9964
+Ouémé,4,Tokpota,15,66,11.5,8310
+Ouémé,5,Dowa,14,66,7.2,5610

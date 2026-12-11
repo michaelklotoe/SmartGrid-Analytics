@@ -1,0 +1,6 @@
+segment,nb_jours_regions,correlation,kwh_par_degre,pct_par_degre,r2
+Ménage,2000,0.736,0.219,2.5,0.542
+Commerce,2000,0.654,1.259,3.9,0.428
+Administration,2000,0.634,3.874,4.8,0.401
+Industrie,2000,0.070,1.794,0.5,0.005
+,8000,0.024,1.787,1.6,0.001

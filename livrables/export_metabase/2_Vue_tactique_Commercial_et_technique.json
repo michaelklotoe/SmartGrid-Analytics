@@ -1,0 +1,1755 @@
+{
+  "description": null,
+  "archived": false,
+  "view_count": 1,
+  "collection_position": null,
+  "dashcards": [
+    {
+      "size_x": 8,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": "Part de la consommation 2025 réalisée en heures creuses (22h-6h). Objectif réseau : 25 %.",
+        "archived": false,
+        "view_count": 1,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "segment",
+            "lib/original-name": "segment",
+            "name": "segment",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "segment",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "segment",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "segment",
+            "display_name": "segment",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "percent-blank": 0.0,
+                  "average-length": 9.25,
+                  "mode-fraction": 0.25,
+                  "top-3-fraction": 0.75
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "part_hc_pct",
+            "lib/original-name": "part_hc_pct",
+            "name": "part_hc_pct",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "part_hc_pct",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "part_hc_pct",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "part_hc_pct",
+            "display_name": "part_hc_pct",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": 0.06955116726322146,
+                  "min": 7.8,
+                  "q1": 7.8,
+                  "q3": 19.1,
+                  "excess-kurtosis": -3.7986092307797694,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 0.25,
+                  "top-3-fraction": 0.75,
+                  "max": 22.8,
+                  "sd": 6.981165136756663,
+                  "avg": 15.15
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 24,
+        "database_id": 2,
+        "metabot_chart_id": null,
+        "enable_embedding": false,
+        "collection_id": 5,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "Seulement 17 % de la consommation passe en heures creuses (objectif 25 %) ; ménages en tête avec 23 %",
+        "public_uuid_prefix": null,
+        "document_id": null,
+        "last_used_at": "2026-12-11T14:46:08.19268Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": null,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-11T14:44:16.193077Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "display-name": "Région",
+                  "id": "region",
+                  "name": "region",
+                  "type": "text"
+                },
+                {
+                  "display-name": "Segment",
+                  "id": "segment",
+                  "name": "segment",
+                  "type": "text"
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT segment, round(100 * sum(kwh_hc) / sum(kwh), 1) AS part_hc_pct\nFROM dm_commercial.mv_conso_mensuelle WHERE annee = 2025 [[AND region = {{region}}]] [[AND segment = {{segment}}]]\nGROUP BY 1 ORDER BY 2"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "dimension_mappings": null,
+        "id": 51,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "metabot_conversation_id": null,
+        "display": "bar",
+        "archived_directly": false,
+        "entity_id": "0kND3GfoX83sIW4Sz-wFT",
+        "collection_preview": true,
+        "visualization_settings": {
+          "graph.dimensions": [
+            "segment"
+          ],
+          "graph.show_values": true,
+          "graph.y_axis.title_text": "% en heures creuses",
+          "graph.goal_value": 25,
+          "graph.show_goal": true,
+          "graph.goal_label": "Objectif 25 %",
+          "card.title": "Seulement 17 % de la consommation passe en heures creuses (objectif 25 %) ; ménages en tête avec 23 %",
+          "graph.metrics": [
+            "part_hc_pct"
+          ]
+        },
+        "metabase_version": "v0.65.9.3 (c0f26f0)",
+        "parameters": [],
+        "dashboard_id": null,
+        "created_at": "2026-12-11T14:44:16.193077Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-11T14:44:17.387697Z",
+      "col": 16,
+      "id": 50,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_region",
+          "card_id": 51,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "region"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_segment",
+          "card_id": 51,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "segment"
+            ]
+          ]
+        }
+      ],
+      "card_id": 51,
+      "entity_id": "U4euvrWSxxP2623oPpwS1",
+      "visualization_settings": {},
+      "size_y": 8,
+      "dashboard_id": 3,
+      "created_at": "2026-12-11T14:44:17.387697Z",
+      "row": 11
+    },
+    {
+      "size_x": 16,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": "Profil de charge moyen d'un compteur (kWh par demi-heure), jours ouvrés 2025.",
+        "archived": false,
+        "view_count": 1,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "demi_heure",
+            "lib/original-name": "demi_heure",
+            "name": "demi_heure",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "demi_heure",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "demi_heure",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "demi_heure",
+            "display_name": "demi_heure",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 48,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "percent-blank": 0.0,
+                  "average-length": 11.0,
+                  "mode-fraction": 0.020833333333333332,
+                  "top-3-fraction": 0.0625
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "segment",
+            "lib/original-name": "segment",
+            "name": "segment",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "segment",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "segment",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "segment",
+            "display_name": "segment",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "percent-blank": 0.0,
+                  "average-length": 9.25,
+                  "mode-fraction": 0.25,
+                  "top-3-fraction": 0.75
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "kwh_moyen",
+            "lib/original-name": "kwh_moyen",
+            "name": "kwh_moyen",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "kwh_moyen",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "kwh_moyen",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "kwh_moyen",
+            "display_name": "kwh_moyen",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 188,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": 1.2972131112700787,
+                  "min": 0.0923,
+                  "q1": 0.1884,
+                  "q3": 3.4579,
+                  "excess-kurtosis": 0.17516702053642597,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 0.010416666666666666,
+                  "top-3-fraction": 0.03125,
+                  "max": 9.6192,
+                  "sd": 3.210149419684248,
+                  "avg": 2.4748015624999997
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 24,
+        "database_id": 2,
+        "metabot_chart_id": null,
+        "enable_embedding": false,
+        "collection_id": 5,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "Chez les ménages, la pointe du soir consomme 1,8 fois la moyenne de la journée",
+        "public_uuid_prefix": null,
+        "document_id": null,
+        "last_used_at": "2026-12-11T14:46:08.19268Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": null,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-11T14:44:14.672105Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "display-name": "Région",
+                  "id": "region",
+                  "name": "region",
+                  "type": "text"
+                },
+                {
+                  "display-name": "Segment",
+                  "id": "segment",
+                  "name": "segment",
+                  "type": "text"
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT demi_heure, segment, round(sum(kwh) / sum(nb_mesures), 4) AS kwh_moyen\nFROM dm_commercial.mv_profil_horaire\nWHERE annee = 2025 AND type_jour = 'Jour ouvré' [[AND region = {{region}}]] [[AND segment = {{segment}}]]\nGROUP BY 1, 2 ORDER BY 1, 2"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "dimension_mappings": null,
+        "id": 47,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "metabot_conversation_id": null,
+        "display": "line",
+        "archived_directly": false,
+        "entity_id": "dC-r1Z3Rfq5M9AUH1Uf3F",
+        "collection_preview": true,
+        "visualization_settings": {
+          "graph.dimensions": [
+            "demi_heure",
+            "segment"
+          ],
+          "graph.y_axis.scale": "log",
+          "graph.x_axis.title_text": "Demi-heure",
+          "graph.y_axis.title_text": "kWh moyen (échelle log)",
+          "card.title": "Chez les ménages, la pointe du soir consomme 1,8 fois la moyenne de la journée",
+          "graph.metrics": [
+            "kwh_moyen"
+          ]
+        },
+        "metabase_version": "v0.65.9.3 (c0f26f0)",
+        "parameters": [],
+        "dashboard_id": null,
+        "created_at": "2026-12-11T14:44:14.672105Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-11T14:44:17.387697Z",
+      "col": 0,
+      "id": 46,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_region",
+          "card_id": 47,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "region"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_segment",
+          "card_id": 47,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "segment"
+            ]
+          ]
+        }
+      ],
+      "card_id": 47,
+      "entity_id": "CoGSdwqDc8FfIVyouRVxe",
+      "visualization_settings": {},
+      "size_y": 8,
+      "dashboard_id": 3,
+      "created_at": "2026-12-11T14:44:17.387697Z",
+      "row": 3
+    },
+    {
+      "size_x": 8,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": "Consommation journalière moyenne par compteur selon la température moyenne du jour (jours ouvrés 2025).",
+        "archived": false,
+        "view_count": 1,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "temperature_moy",
+            "lib/original-name": "temperature_moy",
+            "name": "temperature_moy",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "temperature_moy",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "temperature_moy",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "temperature_moy",
+            "display_name": "temperature_moy",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 79,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": -0.06306846699312615,
+                  "min": 24.1,
+                  "q1": 27.4,
+                  "q3": 29.8,
+                  "excess-kurtosis": -0.25797762687272385,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 0.032,
+                  "top-3-fraction": 0.092,
+                  "max": 33.6,
+                  "sd": 1.6367282730251478,
+                  "avg": 28.610000000000063
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "kwh_par_compteur",
+            "lib/original-name": "kwh_par_compteur",
+            "name": "kwh_par_compteur",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "kwh_par_compteur",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "kwh_par_compteur",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "kwh_par_compteur",
+            "display_name": "kwh_par_compteur",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 1924,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": 1.1020549501978907,
+                  "min": 8.085,
+                  "q1": 10.362,
+                  "q3": 108.541,
+                  "excess-kurtosis": -0.44727398397378604,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 0.0015,
+                  "top-3-fraction": 0.0045,
+                  "max": 516.547,
+                  "sd": 138.86159048403388,
+                  "avg": 121.12740349999974
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "segment",
+            "lib/original-name": "segment",
+            "name": "segment",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "segment",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "segment",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "segment",
+            "display_name": "segment",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "percent-blank": 0.0,
+                  "average-length": 9.25,
+                  "mode-fraction": 0.25,
+                  "top-3-fraction": 0.75
+                }
+              }
+            },
+            "base_type": "type/Text"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 24,
+        "database_id": 2,
+        "metabot_chart_id": null,
+        "enable_embedding": false,
+        "collection_id": 5,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "Chaque °C de plus augmente la consommation des ménages de 2,5 %",
+        "public_uuid_prefix": null,
+        "document_id": null,
+        "last_used_at": "2026-12-11T14:46:08.19268Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": null,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-11T14:44:15.710793Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "display-name": "Région",
+                  "id": "region",
+                  "name": "region",
+                  "type": "text"
+                },
+                {
+                  "display-name": "Segment",
+                  "id": "segment",
+                  "name": "segment",
+                  "type": "text"
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT temperature_moy, round(kwh_par_compteur, 3) AS kwh_par_compteur, segment\nFROM dm_commercial.mv_conso_meteo_jour\nWHERE annee = 2025 AND jour_ouvre [[AND region = {{region}}]] [[AND segment = {{segment}}]]"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "dimension_mappings": null,
+        "id": 50,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "metabot_conversation_id": null,
+        "display": "scatter",
+        "archived_directly": false,
+        "entity_id": "jfzH_3cb4m0BT7_nmBwIr",
+        "collection_preview": true,
+        "visualization_settings": {
+          "graph.dimensions": [
+            "temperature_moy",
+            "segment"
+          ],
+          "graph.y_axis.scale": "log",
+          "graph.x_axis.title_text": "Température moyenne du jour (°C)",
+          "graph.y_axis.title_text": "kWh / compteur / jour (log)",
+          "card.title": "Chaque °C de plus augmente la consommation des ménages de 2,5 %",
+          "graph.metrics": [
+            "kwh_par_compteur"
+          ]
+        },
+        "metabase_version": "v0.65.9.3 (c0f26f0)",
+        "parameters": [],
+        "dashboard_id": null,
+        "created_at": "2026-12-11T14:44:15.710793Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-11T14:44:17.387697Z",
+      "col": 8,
+      "id": 49,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_region",
+          "card_id": 50,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "region"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_segment",
+          "card_id": 50,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "segment"
+            ]
+          ]
+        }
+      ],
+      "card_id": 50,
+      "entity_id": "SP6Lt1dFivcc5XgWibR5V",
+      "visualization_settings": {},
+      "size_y": 8,
+      "dashboard_id": 3,
+      "created_at": "2026-12-11T14:44:17.387697Z",
+      "row": 11
+    },
+    {
+      "size_x": 24,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": "Classement des zones par SAIDI 2025 (minutes de coupure par client) et SAIFI (nombre de coupures par client). Indicateurs réseau : filtre par région.",
+        "archived": false,
+        "view_count": 1,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "int8",
+            "semantic_type": null,
+            "lib/deduplicated-name": "rang",
+            "lib/original-name": "rang",
+            "name": "rang",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "rang",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "rang",
+              {
+                "base-type": "type/BigInteger"
+              }
+            ],
+            "effective_type": "type/BigInteger",
+            "lib/desired-column-alias": "rang",
+            "display_name": "rang",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 10,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": 0.0,
+                  "min": 1.0,
+                  "q1": 3.0,
+                  "q3": 8.0,
+                  "excess-kurtosis": -1.2000000000000002,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 0.1,
+                  "top-3-fraction": 0.3,
+                  "max": 10.0,
+                  "sd": 3.0276503540974917,
+                  "avg": 5.5
+                }
+              }
+            },
+            "base_type": "type/BigInteger"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "zone",
+            "lib/original-name": "zone",
+            "name": "zone",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "zone",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "zone",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "zone",
+            "display_name": "zone",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 10,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "percent-blank": 0.0,
+                  "average-length": 6.9,
+                  "mode-fraction": 0.1,
+                  "top-3-fraction": 0.3
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "commune",
+            "lib/original-name": "commune",
+            "name": "commune",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "commune",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "commune",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "commune",
+            "display_name": "commune",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "percent-blank": 0.0,
+                  "average-length": 8.5,
+                  "mode-fraction": 0.5,
+                  "top-3-fraction": 0.9
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "region",
+            "lib/original-name": "region",
+            "name": "region",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "region",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "region",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "region",
+            "display_name": "region",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "percent-blank": 0.0,
+                  "average-length": 7.1,
+                  "mode-fraction": 0.5,
+                  "top-3-fraction": 0.9
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "int8",
+            "semantic_type": null,
+            "lib/deduplicated-name": "clients",
+            "lib/original-name": "clients",
+            "name": "clients",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "clients",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "clients",
+              {
+                "base-type": "type/BigInteger"
+              }
+            ],
+            "effective_type": "type/BigInteger",
+            "lib/desired-column-alias": "clients",
+            "display_name": "clients",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 7,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": 0.05339018697463438,
+                  "min": 9.0,
+                  "q1": 10.0,
+                  "q3": 23.0,
+                  "excess-kurtosis": -1.591507169578123,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 0.2,
+                  "top-3-fraction": 0.6,
+                  "max": 27.0,
+                  "sd": 6.6072350915913045,
+                  "avg": 16.900000000000002
+                }
+              }
+            },
+            "base_type": "type/BigInteger"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "coupures",
+            "lib/original-name": "coupures",
+            "name": "coupures",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "coupures",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "coupures",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "coupures",
+            "display_name": "coupures",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 9,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": 0.02768672641942527,
+                  "min": 20.0,
+                  "q1": 25.0,
+                  "q3": 71.0,
+                  "excess-kurtosis": -0.7749737513452932,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 0.2,
+                  "top-3-fraction": 0.4,
+                  "max": 93.0,
+                  "sd": 24.175515621296594,
+                  "avg": 52.3
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "saidi_min",
+            "lib/original-name": "saidi_min",
+            "name": "saidi_min",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "saidi_min",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "saidi_min",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "saidi_min",
+            "display_name": "saidi_min",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 10,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": -0.20133392653389343,
+                  "min": 1211.0,
+                  "q1": 1497.0,
+                  "q3": 3644.0,
+                  "excess-kurtosis": -1.2458934886922473,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 0.1,
+                  "top-3-fraction": 0.3,
+                  "max": 4271.0,
+                  "sd": 1110.1501600133997,
+                  "avg": 2769.5999999999995
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "saidi_heures",
+            "lib/original-name": "saidi_heures",
+            "name": "saidi_heures",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "saidi_heures",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "saidi_heures",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "saidi_heures",
+            "display_name": "saidi_heures",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 10,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": -0.2005955860217728,
+                  "min": 20.2,
+                  "q1": 24.9,
+                  "q3": 60.7,
+                  "excess-kurtosis": -1.245666941417217,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 0.1,
+                  "top-3-fraction": 0.3,
+                  "max": 71.2,
+                  "sd": 18.5058068964552,
+                  "avg": 46.16
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "saifi",
+            "lib/original-name": "saifi",
+            "name": "saifi",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "saifi",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "saifi",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "saifi",
+            "display_name": "saifi",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 10,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": 0.019361273036915393,
+                  "min": 12.3,
+                  "q1": 17.9,
+                  "q3": 43.8,
+                  "excess-kurtosis": -0.8817908307645794,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 0.1,
+                  "top-3-fraction": 0.3,
+                  "max": 58.5,
+                  "sd": 15.54313353220643,
+                  "avg": 33.87
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 24,
+        "database_id": 2,
+        "metabot_chart_id": null,
+        "enable_embedding": false,
+        "collection_id": 5,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "Zongo : 4 271 min de coupure par client en 2025 (71 h), 3,3 fois la moyenne du réseau",
+        "public_uuid_prefix": null,
+        "document_id": null,
+        "last_used_at": "2026-12-11T14:46:08.19268Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": null,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-11T14:44:16.714198Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "display-name": "Région",
+                  "id": "region",
+                  "name": "region",
+                  "type": "text"
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT rank() OVER (ORDER BY sum(minutes_clients_coupes)::numeric / max(nb_clients) DESC) AS rang,\nzone, commune, region, max(nb_clients) AS clients, sum(nb_coupures) AS coupures,\nround(sum(minutes_clients_coupes)::numeric / max(nb_clients)) AS saidi_min,\nround(sum(minutes_clients_coupes)::numeric / max(nb_clients) / 60, 1) AS saidi_heures,\nround(sum(clients_impactes)::numeric / max(nb_clients), 1) AS saifi\nFROM dm_technique.mv_qualite_service_zone WHERE annee = 2025 [[AND region = {{region}}]]\nGROUP BY zone, commune, region ORDER BY rang LIMIT 10"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "dimension_mappings": null,
+        "id": 52,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "metabot_conversation_id": null,
+        "display": "table",
+        "archived_directly": false,
+        "entity_id": "LhjgQt8jnn_uXGvnyOsYZ",
+        "collection_preview": true,
+        "visualization_settings": {
+          "table.pivot": false,
+          "card.title": "Zongo : 4 271 min de coupure par client en 2025 (71 h), 3,3 fois la moyenne du réseau",
+          "column_settings": {
+            "[\"name\",\"saidi_min\"]": {
+              "show_mini_bar": true
+            }
+          }
+        },
+        "metabase_version": "v0.65.9.3 (c0f26f0)",
+        "parameters": [],
+        "dashboard_id": null,
+        "created_at": "2026-12-11T14:44:16.714198Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-11T14:44:17.387697Z",
+      "col": 0,
+      "id": 51,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_region",
+          "card_id": 52,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "region"
+            ]
+          ]
+        }
+      ],
+      "card_id": 52,
+      "entity_id": "J9s32CQtq3EF6_KGPdD-u",
+      "visualization_settings": {},
+      "size_y": 8,
+      "dashboard_id": 3,
+      "created_at": "2026-12-11T14:44:17.387697Z",
+      "row": 19
+    },
+    {
+      "size_x": 8,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": "Consommation moyenne d'une demi-heure de la tranche 18h-22h rapportée à la moyenne de la journée. Vert < 1,2 ; orange 1,2-1,4 ; rouge > 1,4.",
+        "archived": false,
+        "view_count": 1,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "facteur_pointe",
+            "lib/original-name": "facteur_pointe",
+            "name": "facteur_pointe",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "facteur_pointe",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "facteur_pointe",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "facteur_pointe",
+            "display_name": "facteur_pointe",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 1,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": null,
+                  "min": 1.38,
+                  "q1": 1.38,
+                  "q3": 1.38,
+                  "excess-kurtosis": null,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 1.0,
+                  "top-3-fraction": 1.0,
+                  "max": 1.38,
+                  "sd": 0.0,
+                  "avg": 1.38
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 24,
+        "database_id": 2,
+        "metabot_chart_id": null,
+        "enable_embedding": false,
+        "collection_id": 5,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "Le facteur de pointe atteint 1,38",
+        "public_uuid_prefix": null,
+        "document_id": null,
+        "last_used_at": "2026-12-11T14:46:08.19268Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": null,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-11T14:44:14.928868Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "display-name": "Région",
+                  "id": "region",
+                  "name": "region",
+                  "type": "text"
+                },
+                {
+                  "display-name": "Segment",
+                  "id": "segment",
+                  "name": "segment",
+                  "type": "text"
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT round((sum(kwh) FILTER (WHERE tranche = 'Pointe du soir')\n/ sum(nb_mesures) FILTER (WHERE tranche = 'Pointe du soir'))\n/ (sum(kwh) / sum(nb_mesures)), 2) AS facteur_pointe\nFROM dm_commercial.mv_profil_horaire WHERE annee = 2025 [[AND region = {{region}}]] [[AND segment = {{segment}}]]"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "dimension_mappings": null,
+        "id": 48,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "metabot_conversation_id": null,
+        "display": "gauge",
+        "archived_directly": false,
+        "entity_id": "8XP3Ll8OSYEFPOmUi99M6",
+        "collection_preview": true,
+        "visualization_settings": {
+          "gauge.segments": [
+            {
+              "min": 0.8,
+              "max": 1.2,
+              "color": "#84BB4C",
+              "label": "< 1,2"
+            },
+            {
+              "min": 1.2,
+              "max": 1.4,
+              "color": "#F9CF48",
+              "label": "1,2-1,4"
+            },
+            {
+              "min": 1.4,
+              "max": 2,
+              "color": "#ED6E6E",
+              "label": "> 1,4"
+            }
+          ],
+          "card.title": "Le facteur de pointe atteint 1,38"
+        },
+        "metabase_version": "v0.65.9.3 (c0f26f0)",
+        "parameters": [],
+        "dashboard_id": null,
+        "created_at": "2026-12-11T14:44:14.928868Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-11T14:44:17.387697Z",
+      "col": 16,
+      "id": 47,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_region",
+          "card_id": 48,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "region"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_segment",
+          "card_id": 48,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "segment"
+            ]
+          ]
+        }
+      ],
+      "card_id": 48,
+      "entity_id": "woF-Q2eNl1SX0G9H7jjUm",
+      "visualization_settings": {},
+      "size_y": 8,
+      "dashboard_id": 3,
+      "created_at": "2026-12-11T14:44:17.387697Z",
+      "row": 3
+    },
+    {
+      "size_x": 8,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": "Consommation 2025 par tranche horaire et segment (MWh).",
+        "archived": false,
+        "view_count": 1,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "tranche",
+            "lib/original-name": "tranche",
+            "name": "tranche",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "tranche",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "tranche",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "tranche",
+            "display_name": "tranche",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "percent-blank": 0.0,
+                  "average-length": 7.5,
+                  "mode-fraction": 0.25,
+                  "top-3-fraction": 0.75
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "segment",
+            "lib/original-name": "segment",
+            "name": "segment",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "segment",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "segment",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "segment",
+            "display_name": "segment",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "percent-blank": 0.0,
+                  "average-length": 9.25,
+                  "mode-fraction": 0.25,
+                  "top-3-fraction": 0.75
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "conso_mwh",
+            "lib/original-name": "conso_mwh",
+            "name": "conso_mwh",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "conso_mwh",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "conso_mwh",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "conso_mwh",
+            "display_name": "conso_mwh",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 16,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "skewness": 0.5644792466545042,
+                  "min": 37.5,
+                  "q1": 65.7,
+                  "q3": 385.0,
+                  "excess-kurtosis": -0.46067728253997053,
+                  "zero-fraction": 0.0,
+                  "mode-fraction": 0.0625,
+                  "top-3-fraction": 0.1875,
+                  "max": 641.1,
+                  "sd": 180.8886396607961,
+                  "avg": 255.54375000000002
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 24,
+        "database_id": 2,
+        "metabot_chart_id": null,
+        "enable_embedding": false,
+        "collection_id": 5,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "La pointe du soir représente 23 % de la consommation en 4 heures",
+        "public_uuid_prefix": null,
+        "document_id": null,
+        "last_used_at": "2026-12-11T14:46:08.19268Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": null,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-11T14:44:15.312149Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "display-name": "Région",
+                  "id": "region",
+                  "name": "region",
+                  "type": "text"
+                },
+                {
+                  "display-name": "Segment",
+                  "id": "segment",
+                  "name": "segment",
+                  "type": "text"
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT tranche, segment, round(sum(kwh) / 1000, 1) AS conso_mwh\nFROM dm_commercial.mv_profil_horaire\nWHERE annee = 2025 [[AND region = {{region}}]] [[AND segment = {{segment}}]]\nGROUP BY 1, 2 ORDER BY min(id_temps), 2"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "dimension_mappings": null,
+        "id": 49,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "metabot_conversation_id": null,
+        "display": "bar",
+        "archived_directly": false,
+        "entity_id": "E2kPCNVkdUJGW8eBRpRM1",
+        "collection_preview": true,
+        "visualization_settings": {
+          "graph.dimensions": [
+            "tranche",
+            "segment"
+          ],
+          "stackable.stack_type": "stacked",
+          "graph.y_axis.title_text": "MWh",
+          "card.title": "La pointe du soir représente 23 % de la consommation en 4 heures",
+          "graph.metrics": [
+            "conso_mwh"
+          ]
+        },
+        "metabase_version": "v0.65.9.3 (c0f26f0)",
+        "parameters": [],
+        "dashboard_id": null,
+        "created_at": "2026-12-11T14:44:15.312149Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-11T14:44:17.387697Z",
+      "col": 0,
+      "id": 48,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_region",
+          "card_id": 49,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "region"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_segment",
+          "card_id": 49,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "segment"
+            ]
+          ]
+        }
+      ],
+      "card_id": 49,
+      "entity_id": "j9hYutg1cvYQ73hJEHHeQ",
+      "visualization_settings": {},
+      "size_y": 8,
+      "dashboard_id": 3,
+      "created_at": "2026-12-11T14:44:17.387697Z",
+      "row": 11
+    },
+    {
+      "size_x": 24,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "query_average_duration": null,
+        "download_perms": "none"
+      },
+      "updated_at": "2026-12-11T14:44:17.387697Z",
+      "col": 0,
+      "id": 45,
+      "parameter_mappings": [],
+      "card_id": null,
+      "entity_id": "Xd8NA1Y7HSNq65Vyz07Z9",
+      "visualization_settings": {
+        "text": "**Directions commerciale et technique** · décisions : offres par segment, campagnes heures creuses, priorisation de la maintenance dans les zones fragiles.",
+        "virtual_card": {
+          "name": null,
+          "display": "text",
+          "visualization_settings": {},
+          "dataset_query": {},
+          "archived": false
+        }
+      },
+      "size_y": 3,
+      "dashboard_id": 3,
+      "created_at": "2026-12-11T14:44:17.387697Z",
+      "row": 0
+    }
+  ],
+  "embedding_type": null,
+  "creator": {
+    "email": "admin@smartgrid.bj",
+    "first_name": "Cellule",
+    "is_data_analyst": false,
+    "last_login": "2026-12-11T14:46:43.250412Z",
+    "is_qbnewb": true,
+    "is_superuser": true,
+    "id": 1,
+    "last_name": "Data",
+    "tenant_id": null,
+    "date_joined": "2026-12-11T14:44:02.597186Z",
+    "common_name": "Cellule Data"
+  },
+  "initially_published_at": null,
+  "can_write": true,
+  "can_set_cache_policy": true,
+  "tabs": [],
+  "enable_embedding": false,
+  "collection_id": 5,
+  "show_in_getting_started": false,
+  "name": "2 · Vue tactique - Commercial et technique",
+  "is_remote_synced": false,
+  "width": "fixed",
+  "public_uuid_prefix": null,
+  "caveats": null,
+  "collection_authority_level": null,
+  "creator_id": 1,
+  "can_restore": false,
+  "moderation_reviews": [],
+  "updated_at": "2026-12-11T14:44:14.328948Z",
+  "made_public_by_id": null,
+  "embedding_params": null,
+  "cache_ttl": null,
+  "last_used_param_values": {},
+  "id": 3,
+  "last_viewed_at": "2026-12-11T14:46:08.152284Z",
+  "position": null,
+  "archived_directly": false,
+  "entity_id": "K88fd-BtvYG_9Bd3FVL2n",
+  "param_fields": {},
+  "last-edit-info": {
+    "id": 1,
+    "email": "admin@smartgrid.bj",
+    "first_name": "Cellule",
+    "last_name": "Data",
+    "timestamp": "2026-12-11T14:44:18.237885Z"
+  },
+  "collection": {
+    "authority_level": null,
+    "description": "Projet M2 Data Science - IMSP",
+    "archived": false,
+    "slug": "smartgrid_analytics",
+    "archive_operation_id": null,
+    "name": "SmartGrid Analytics",
+    "is_remote_synced": false,
+    "personal_owner_id": null,
+    "type": null,
+    "is_sample": false,
+    "effective_location": "/",
+    "id": 5,
+    "archived_directly": null,
+    "entity_id": "EY4PvyoixqUKozY3FmOJk",
+    "location": "/",
+    "namespace": null,
+    "is_personal": false,
+    "created_at": "2026-12-11T14:44:09.043883Z"
+  },
+  "parameters": [
+    {
+      "id": "p_region",
+      "name": "Région",
+      "slug": "region",
+      "type": "string/=",
+      "sectionId": "string",
+      "values_query_type": "list",
+      "values_source_type": "static-list",
+      "values_source_config": {
+        "values": [
+          "Atlantique",
+          "Borgou",
+          "Littoral",
+          "Ouémé"
+        ]
+      }
+    },
+    {
+      "id": "p_segment",
+      "name": "Segment",
+      "slug": "segment",
+      "type": "string/=",
+      "sectionId": "string",
+      "values_query_type": "list",
+      "values_source_type": "static-list",
+      "values_source_config": {
+        "values": [
+          "Ménage",
+          "Commerce",
+          "Industrie",
+          "Administration"
+        ]
+      }
+    }
+  ],
+  "auto_apply_filters": true,
+  "created_at": "2026-12-11T14:44:14.328948Z",
+  "public_uuid": null,
+  "points_of_interest": null,
+  "can_delete": false
+}

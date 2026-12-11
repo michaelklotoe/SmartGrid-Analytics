@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<title>Rapport qualité - lot 2</title><style>
+body{font-family:system-ui,Segoe UI,Arial;margin:32px;color:#222;max-width:1100px}
+h1{font-size:22px} table{border-collapse:collapse;width:100%;margin:12px 0 28px;font-size:13px}
+th,td{border:1px solid #ddd;padding:6px 8px;text-align:left} th{background:#f3f5f7}
+td.n{text-align:right} .badge{display:inline-block;padding:4px 10px;border-radius:12px;margin-right:6px;
+color:#fff;font-weight:600}</style></head><body>
+<h1>SmartGrid Analytics – Rapport qualité du lot ETL n° 2</h1>
+<p>Période chargée : <b>2025-12-01 → 2025-12-31</b> · généré le
+11/12/2026 à 14:29</p>
+<p><span class=badge style='background:#1a7f37'>OK : 9</span></p>
+<h2>Contrôles</h2><table><tr><th>Contrôle</th><th>Valeur</th><th>Seuil</th><th>Résultat</th>
+<th>Détail</th></tr><tr><td>Volume : lignes chargées = grille attendue</td><td class=n>744000.0</td><td>= 744000</td><td><b style='color:#1a7f37'>OK</b></td><td>739 104 extraites -&gt; 183 rejetées -&gt; 5 079 imputées -&gt; 744 000 chargées</td></tr><tr><td>Somme de contrôle kWh (source retenue vs cible non imputée)</td><td class=n>0.0</td><td>écart &lt; 0,01 kWh</td><td><b style='color:#1a7f37'>OK</b></td><td>source 353 521.38 kWh / cible 353 521.38 kWh</td></tr><tr><td>Taux de valeurs manquantes (%)</td><td class=n>0.658</td><td>OK &lt; 1 %, ALERTE &lt; 5 %</td><td><b style='color:#1a7f37'>OK</b></td><td>4 896 demi-heures absentes de la source</td></tr><tr><td>Taux de valeurs rejetées (négatives + aberrantes) (%)</td><td class=n>0.0248</td><td>OK &lt; 0,1 %, ALERTE &lt; 0,5 %</td><td><b style='color:#1a7f37'>OK</b></td><td>34 négatives  149 aberrantes (voir etl.rejets)</td></tr><tr><td>Taux de doublons (%)</td><td class=n>0.0</td><td>OK &lt; 0,1 %</td><td><b style='color:#1a7f37'>OK</b></td><td>0 doublons éliminés</td></tr><tr><td>Part des valeurs imputées (%)</td><td class=n>0.683</td><td>OK &lt; 2 %, ALERTE &lt; 5 %</td><td><b style='color:#1a7f37'>OK</b></td><td>4 691 par interpolation  388 par profil</td></tr><tr><td>Faits sans météo rattachée</td><td class=n>0.0</td><td>= 0</td><td><b style='color:#1a7f37'>OK</b></td><td></td></tr><tr><td>Incidents : chargés / extraits</td><td class=n>54.0</td><td>= 54</td><td><b style='color:#1a7f37'>OK</b></td><td>un écart signale un incident déjà chargé par un lot précédent</td></tr><tr><td>Compteurs silencieux sur la période</td><td class=n>0.0</td><td>= 0</td><td><b style='color:#1a7f37'>OK</b></td><td></td></tr></table>
+<h2>Détail par mois</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>mois</th>
+      <th>source</th>
+      <th>extraites</th>
+      <th>rejetées</th>
+      <th>manquantes</th>
+      <th>% manquant</th>
+      <th>imputées</th>
+      <th>chargées</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2025-12</td>
+      <td>cassandra</td>
+      <td>739104</td>
+      <td>183</td>
+      <td>4896</td>
+      <td>0.66</td>
+      <td>5079</td>
+      <td>744000</td>
+    </tr>
+  </tbody>
+</table>
+<p style="color:#666;font-size:12px">Règles : doublons éliminés (1re occurrence conservée) ;
+kWh négatifs et valeurs &gt; 6 × médiane locale (fenêtre 3 h) rejetés et tracés
+dans <code>etl.rejets</code> ; trous ≤ 4 demi-heures interpolés
+linéairement, trous plus longs remplacés par le profil moyen du compteur (même demi-heure, même
+type de jour) ; toute valeur reconstituée est marquée <code>est_impute = true</code>.</p>
+</body></html>

@@ -1,0 +1,44 @@
+# =============================================================================
+# SmartGrid Analytics - Redis : commandes de l'état temps réel
+# Exécution (redis-cli ne connaît pas les commentaires, on les filtre) :
+#   grep -v '^#' redis/commandes_temps_reel.redis | redis-cli
+# (le notebook alimente les mêmes structures en rejouant une journée complète)
+# =============================================================================
+
+# --- 1. Dernière mesure de chaque compteur : Hash (un champ par attribut) ----------
+# HSET écrase les champs : la clé contient toujours la mesure la plus récente.
+HSET compteur:CPT-DEMO horodatage "2025-12-31 19:30" kwh 0.4120 tension 228.4 zone LIT-AKP00
+HSET compteur:CPT-DEMO horodatage "2025-12-31 20:00" kwh 0.4710 tension 225.0 zone LIT-AKP00
+HGETALL compteur:CPT-DEMO
+HGET compteur:CPT-DEMO kwh
+
+# --- 2. Alerte de surconsommation conservée 24 h : clé avec TTL -------------------
+# EX 86400 = expiration automatique après 24 h, aucun nettoyage à programmer.
+SET alerte:surconso:CPT-DEMO:2000 "{\"kwh\": 1.92, \"habituel\": 0.45, \"ratio\": 4.3}" EX 86400
+TTL alerte:surconso:CPT-DEMO:2000
+GET alerte:surconso:CPT-DEMO:2000
+# Liste des alertes actives (SCAN est non bloquant, contrairement à KEYS)
+SCAN 0 MATCH alerte:surconso:* COUNT 1000
+
+# --- 3. Classement des 10 plus gros consommateurs du jour : Sorted Set ------------
+# ZINCRBY ajoute la consommation de chaque demi-heure au score du compteur.
+ZINCRBY top:conso:2025-12-31 12.40 CPT-00148
+ZINCRBY top:conso:2025-12-31 10.85 CPT-00346
+ZINCRBY top:conso:2025-12-31 0.47 CPT-DEMO
+ZINCRBY top:conso:2025-12-31 12.10 CPT-00148
+ZREVRANGE top:conso:2025-12-31 0 9 WITHSCORES
+ZREVRANK top:conso:2025-12-31 CPT-DEMO
+EXPIRE top:conso:2025-12-31 604800
+
+# --- 4. Nombre de coupures en cours par zone : INCR / DECR ------------------------
+# Opérations atomiques : plusieurs processus peuvent signaler des coupures en même temps.
+INCR coupures:en_cours:LIT-AKP00
+INCR coupures:en_cours:LIT-AKP00
+INCR coupures:en_cours:BOR-BAN23
+DECR coupures:en_cours:LIT-AKP00
+GET coupures:en_cours:LIT-AKP00
+GET coupures:en_cours:BOR-BAN23
+
+# --- Nettoyage de la démonstration ------------------------------------------------
+DEL compteur:CPT-DEMO alerte:surconso:CPT-DEMO:2000 coupures:en_cours:LIT-AKP00 coupures:en_cours:BOR-BAN23
+ZREM top:conso:2025-12-31 CPT-DEMO

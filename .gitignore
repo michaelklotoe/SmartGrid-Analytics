@@ -1,0 +1,7 @@
+data/
+sorties/
+livrables/*.dump
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env

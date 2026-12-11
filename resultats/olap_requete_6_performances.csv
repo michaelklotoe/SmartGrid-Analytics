@@ -1,0 +1,7 @@
+requete,ms
+Requête 1 sur la table de faits,18446.8
+Requête 1 sur la vue matérialisée,2.54
+Un mois (élagage de partitions),253.17
+Toute la table (24 partitions),6541.02
+Courbe de charge 1 jour (index),0.05
+Courbe de charge 1 jour (sans index),170.47

@@ -1,0 +1,101 @@
+// SmartGrid Analytics - modèle en flocon (à coller sur https://dbdiagram.io)
+Project SmartGrid { database_type: 'PostgreSQL' }
+
+Table dw.fait_consommation [note: 'Snapshot périodique : 1 compteur x 1 demi-heure. PARTITION BY RANGE (id_date), une partition par mois'] {
+  id_date int [pk, ref: > dw.dim_date.id_date]
+  id_temps smallint [pk, ref: > dw.dim_temps.id_temps]
+  sk_compteur int [pk, ref: > dw.dim_compteur.sk_compteur]
+  id_client int [ref: > dw.dim_client.id_client]
+  id_zone int [ref: > dw.dim_zone.id_zone]
+  sk_tarif int [ref: > dw.dim_tarif.sk_tarif]
+  id_meteo int [ref: > dw.dim_meteo.id_meteo]
+  kwh numeric(12,4)
+  montant_estime numeric(14,2)
+  est_heure_pleine boolean
+  est_impute boolean
+  id_lot int
+}
+Table dw.fait_incidents [note: 'Fait transactionnel : 1 coupure'] {
+  id_incident serial [pk]
+  code_coupure text [unique]
+  id_date int [ref: > dw.dim_date.id_date]
+  id_temps smallint [ref: > dw.dim_temps.id_temps]
+  id_zone int [ref: > dw.dim_zone.id_zone]
+  horodatage_debut timestamp
+  horodatage_fin timestamp
+  duree_minutes int
+  nb_clients_impactes int
+  cause text
+  id_lot int
+}
+Table dw.dim_date { id_date int [pk, note: 'AAAAMMJJ']
+  date date
+  jour smallint
+  jour_semaine smallint
+  semaine smallint
+  id_semaine int
+  mois smallint
+  annee_mois text
+  trimestre smallint
+  annee smallint
+  jour_ouvre boolean
+  jour_ferie boolean
+  libelle_ferie text
+  saison text }
+Table dw.dim_temps [note: '48 lignes'] { id_temps smallint [pk]
+  heure_debut time
+  heure smallint
+  libelle text
+  tranche text
+  est_heure_pleine boolean
+  periode_tarifaire text }
+Table dw.dim_compteur [note: 'SCD type 2 sur le statut'] { sk_compteur serial [pk]
+  id_compteur text
+  modele text
+  date_pose date
+  statut text
+  date_debut date
+  date_fin date
+  est_courant boolean }
+Table dw.dim_tarif [note: 'SCD type 2 sur les prix'] { sk_tarif serial [pk]
+  code_tarif text
+  libelle text
+  code_segment text
+  prix_kwh_hp numeric
+  prix_kwh_hc numeric
+  date_effet date
+  date_debut date
+  date_fin date
+  est_courant boolean }
+Table dw.dim_client { id_client serial [pk]
+  code_client text [unique]
+  nom_client text
+  id_type_client int [ref: > dw.dim_type_client.id_type_client]
+  id_zone int [ref: > dw.dim_zone.id_zone]
+  puissance_souscrite_kva int
+  telephone text
+  date_creation date }
+Table dw.dim_type_client { id_type_client serial [pk]
+  code_segment text
+  segment text }
+Table dw.dim_zone { id_zone serial [pk]
+  code_zone text [unique]
+  quartier text
+  commune text
+  id_region int [ref: > dw.dim_region.id_region]
+  latitude numeric
+  longitude numeric }
+Table dw.dim_region { id_region serial [pk]
+  code_region text
+  nom_region text
+  chef_lieu text
+  latitude numeric
+  longitude numeric }
+Table dw.dim_meteo { id_meteo serial [pk]
+  id_region int [ref: > dw.dim_region.id_region]
+  id_date int [ref: > dw.dim_date.id_date]
+  heure smallint
+  temperature numeric
+  humidite smallint
+  precipitations_mm numeric
+  categorie text }

@@ -1,0 +1,19 @@
+// Architecture décisionnelle en 5 couches (rendu : dot -Tpng architecture.dot -o architecture.png)
+digraph A {
+  graph [rankdir=LR, fontname="DejaVu Sans", nodesep=0.25, ranksep=0.45, bgcolor="white", pad=0.3, compound=true];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, color="#c3cbd3", fillcolor="white", margin="0.15,0.08"];
+  edge [color="#6b7785", arrowsize=0.7, fontname="DejaVu Sans"];
+  subgraph cluster_1 { label="1. Sources opérationnelles"; fontsize=11; style="rounded,filled"; fillcolor="#f3f6f9"; color="#f3f6f9";
+    cpt [label="Compteurs\nintelligents\n(mesure / 30 min)"]; cass [label="Cassandra\nmesures, coupures\nQ1 à Q4", fillcolor="#e8f1fc"];
+    red [label="Redis\nétat temps réel", fillcolor="#fdeee6"]; csv [label="CSV référentiels\nclients, tarifs, météo\n+ archive 2024"]; }
+  subgraph cluster_2 { label="2. Préparation"; fontsize=11; style="rounded,filled"; fillcolor="#f3f6f9"; color="#f3f6f9";
+    etl [label="ETL Python\nincrémental\n(etl_log)", fillcolor="#fff6d9"]; stg [label="PostgreSQL\nschéma staging"]; }
+  subgraph cluster_3 { label="3. Entrepôt"; fontsize=11; style="rounded,filled"; fillcolor="#f3f6f9"; color="#f3f6f9";
+    dw [label="PostgreSQL schéma dw\nflocon · partitions\nmensuelles · SCD 2", fillcolor="#e8f1fc"]; }
+  subgraph cluster_4 { label="4. Datamarts"; fontsize=11; style="rounded,filled"; fillcolor="#f3f6f9"; color="#f3f6f9";
+    dmc [label="dm_commercial\nvues matérialisées"]; dmt [label="dm_technique\nvues matérialisées"]; }
+  subgraph cluster_5 { label="5. Restitution"; labelloc="b"; fontsize=11; style="rounded,filled"; fillcolor="#f3f6f9"; color="#f3f6f9";
+    mb [label="Metabase\n3 tableaux de bord", fillcolor="#e6f6f1"]; dec [label="Décideurs\nDG · commercial\ntechnique · pertes"]; }
+  cpt -> cass; cpt -> red; cass -> etl; csv -> etl; etl -> stg; stg -> dw [label=" contrôles\n qualité", fontsize=8];
+  dw -> dmc; dw -> dmt; dmc -> mb; dmt -> mb; mb -> dec; red -> dec [style=dashed, label=" supervision", fontsize=8];
+}
