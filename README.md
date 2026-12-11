@@ -1,4 +1,4 @@
-# ⚡ SmartGrid Analytics
+# SmartGrid Analytics
 
 **Du stockage NoSQL des compteurs intelligents à l'informatique décisionnelle**
 IMSP · Master 2 Data Science · *Système informatique et Big Data Analytics*
